@@ -1,1460 +1,1245 @@
 /**
-* @name Persona5
-* @author Zacky#9543
-* @description A Stylish theme that tries to capture the asthetics of Persona 5
-* @version 0.0.5
-*/
+ * @name Persona5
+ * @author Zacky#9543 (color base by saysora; Visual Refresh update)
+ * @description A stylish theme capturing the aesthetics of Persona 5, updated for modern Discord & Vencord.
+ * @version 1.2.0
+ * @source https://github.com/ZackyGameDev/Persona5ThemeDiscord
+ */
 
+/* --- 1. Imports (must stay at the top of the file) --- */
 @import url("https://fonts.googleapis.com/css2?family=Arsenal:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Varela+Round&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Kosugi&display=swap");
+
 @font-face {
-  font-family: 'Earwig Factory';
+  font-family: "Earwig Factory";
   font-style: normal;
   font-display: swap;
-  src: url('https://zackygamedev.github.io/BetterDiscordThemes/earwig_factory_rg.woff2') format('woff2');
+  src: url("https://zackygamedev.github.io/BetterDiscordThemes/earwig_factory_rg.woff2") format("woff2");
 }
 
-/* Home pages */
-.peopleList-3c4jOR div {
-  transform: skewX(-2deg);
-}
-
-.container-S9SaVf {
-  transform: skewX(5deg);
-}
-
-.peopleList-3c4jOR div .peopleListItem-2nzedh, .container-24CyRY {
-  position: fixed;
-  width: 50em;
-  right: 25em;
-  transform: skewX(-5deg);
-}
-
-.table-1tDS6w {
-  position: fixed;
-  width: 69%;
-  right: 5em;
-  transform: skewX(-5deg);
-}
-
-/* User Options */
-.sidebar-2K8pFh {
-  overflow: visible !important;
-}
-
-.sidebar-2K8pFh .panels-j1Uci_ {
-	background-color: var(--background-tertiary);
-  position: absolute;
-  left: -10em;
-  bottom: -13em;
-  transform: rotate(30deg);
-  height: 10em;
-  width: 25em;
-  z-index: 100;
-}
-
-/* Voice connected Holder */
-.sidebar-2K8pFh .panels-j1Uci_ .wrapper-24pKcD .container-1giJp5 {
-  height: 6.25em;
-  width: 18em;
-  position: fixed;
-  bottom: 16em;
-  left: 11.5em;
-  background: url(https://orig00.deviantart.net/c680/f/2017/270/6/f/persona_5_dialog_box_by_rodroseasons-dborar3.png);
-  background-size: 20em 8em;
-  overflow: visible !important;
-  background-position: -1em, -1em;
-  transform: rotate(-55deg);
-}
-
-/* Voice Connected */
-.sidebar-2K8pFh .panels-j1Uci_ .wrapper-24pKcD .container-1giJp5 .connection-3KRENF {
-  height: 5em;
-  width: 14em;
-  top: 1.25em;
-  left: 1em;
-  position: relative;
-}
-
-/* Username and voice icons */
-.sidebar-2K8pFh .panels-j1Uci_ .container-3baos1 {
-  position: fixed;
-  width: 15em;
-  left: 3em;
-}
-
-/* Window Title */
-.typeWindows-1za-n7 {
-	z-index: 999;
-}
-
-/************************ Guild List ************************/
-.guilds-1SWlCJ {
-	background-color: rgba(0, 0, 0, 0);
-	position: fixed;
-	z-index: 100;
-	height: 21em;
-	left: 10em;
-	top: -2.5em;
-	transform: rotate(-85deg);
-}
-
-/* Round corners */
-.scroller-1Bvpku {
-	border-radius: 60px;
-}
-
-/* The icons */
-.blobContainer-pmnxKB .wrapper-25eVIn, .expandedFolderIconWrapper-Huv7rA, .guildIcon-2Tpnad, .tutorialContainer-2sGCg9 {
-	transform: rotate(90deg);
-}
-
-/* Home button */
-.tutorialContainer-2sGCg9 {
-	position: relative;
-	top: 1em;
-}
-
-
-#bd-pub-li {
-  float: right;
-	transform: rotate(-90deg);
-	bottom: 2.75em;
-	left: 2.75em;
-	position: relative;
-}
-
-/************************ Chat Region ************************/
-
-/* .messageContent-2qWWxC {
-  background-color: white;
-  color: #111
-}  */
-
-/* This is the beginning of your direct message history */
-.container-3RCQyg {
-  transform: skewX(15deg);
-}
-
-/* Wave to stranger DM */
-.containerExpanded-3MGTRr {
-  transform: skewX(15deg);
-  right: -10em;
-  position: relative;
-}
-
-.chat-3bRxxu .chatContent-a9vAAp {
-	width: 10em;
-}
-
-/* Hiding that ugly oblique funky scrollbar */
-.scroller-2LSbBU::-webkit-scrollbar {
-  display: none;
-}
-
-.message-2qnXI6 {
-	width: 37.5em;
-	left: 10em;
-	transform: skewX(15deg)
-}
-
-/* The Whole Chat which has been skewed  */
-.scroller-2LSbBU {
-	left: 17.5em;
-	transform: skewX(-15deg);
-	width: 85%;
-  bottom: 1em;
-}
-
-.chatContent-a9vAAp {
-	background: linear-gradient( rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.8) ), url('https://caffi-nate.github.io/Persona5-Weather-Forecast/dist/images/city_background_night.png');
-	background-size: 100%;
-}
-
-.divider-3_HH5L {
-	width: 60em;
-}
-
-.channelTextArea-rNsIhG, .jumpToPresentBar-G1R9s6 {
-	width: 61em;
-	left: 17.5em;
-  /* border-radius: 65px; */
-	/*transform: rotate(-2deg) skewX(-3deg); */
-	bottom: 1em;
-}
-
-.jumpToPresentBar-G1R9s6 {
-	left: 18.5em;
-}
-
-/*.scroller-2LSbBU {
-	background: linear-gradient( rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.8) ), url('https://caffi-nate.github.io/Persona5-Weather-Forecast/dist/images/city_background_night.png');
-	background-size: 1300px;
-}
-.buttonContainer-DHceWr {
-	right: 16em;
-}*/
-
-/* Channels list */
-
-/* .sidebar-2K8pFh .container-1taM1r {
-	position: fixed;
-	z-index: 998;
-	left: 10em;
-	top: 9em;
-} */
-
-.sidebar-2K8pFh .container-1taM1r {
-	background-color: var(--background-tertiary);;
-}
-
-.sidebar-2K8pFh {
-  overflow: scroll;
-	position: absolute;
-	left: 2.5em;
-	bottom: 8em;
-	height: 65%;
-	z-index: 1;
-	transform: rotate(-7.5deg);
-}
-
-#channels {
-	text-shadow: 0 0 15px #000;
-}
-
-.modeSelected-346R90 {
-	background-color: var(--background-tertiary);;
-}
-
-.channelName-2YrOjO {
-	font-family: "Earwig Factory", "Arsenal";
-	font-size: 22px;
-}
-
-
-/* Member List */
-.membersWrap-2h-GB4 {
-	position: fixed;
-	right: 0em;
-	background-color: rgba(0, 0, 0, 0);
-} 
-.members-1998pB {
-	position: fixed;
-	width: 19%;
-	transform: rotate(5deg);
-	height: 95%;
-	background: linear-gradient( rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15) ), url('https://i.redd.it/fjkr8z1rp7p31.png');
-	background-size: 110em;
-}
-
-.membersGroup-v9BXpm, .activityText-yGKsKm, .name-3l27Hl {
-	font-family: 'Arsenal';
-	color: #ffffff;
-}
-
-.offline-3nJYBR {
-	opacity: 0.5;
-}
-
-.avatar-3uk_u9 .wrapper-3t9DeA svg {
-  height: 35px;
-}
-
-.name-uJV0GL, .name-uJV0GL span {
-	font-family: "Earwig Factory", "Arsenal";
-	font-size: 25px;
-  height: 25px;
-  background-color: black;
-}
-
-.members-1998pB, .members-1998pB>div {
-	background-color: rgba(0, 0, 0, 0);
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/************* Pre requisite persona 5 color theme by saysora ********************/
-
-/* Import Varela Font */
-@import url("https://fonts.googleapis.com/css2?family=Varela+Round&display=swap");
 @font-face {
   font-family: "P5";
-  src: url("https://saysora.github.io/p5/p5hatty.ttf");
   font-weight: 500;
+  font-display: swap;
+  src: url("https://saysora.github.io/p5/p5hatty.ttf");
 }
 
 @font-face {
   font-family: "persona";
-  src: url("https://saysora.github.io/p5/PersonifiedUXRegular.ttf");
   font-weight: 500;
+  font-display: swap;
+  src: url("https://saysora.github.io/p5/PersonifiedUXRegular.ttf");
 }
 
 @font-face {
   font-family: "New P5";
-  src: url("https://saysora.github.io/p5/newp5.ttf");
   font-weight: 500;
+  font-display: swap;
+  src: url("https://saysora.github.io/p5/newp5.ttf");
 }
 
+/* --- 2. Customizable Persona 5 Dials & Assets --- */
 :root {
-  --theme: var(--p5-primary);
-
-  /* New Main Color */
   --p5-primary: #cc0001;
+  --theme: var(--p5-primary);
   --hp-green: #00ddb2;
   --mp-pink: #ff66ed;
   --p5-blue: #40c1fb;
-
-  /* Standard Variables */
-
   --primary-dark: #131313;
-  --primary-alt: #111;
+  --primary-alt: #111111;
 
-  /* Backgrounds */
+  /* Keep --p5-chat-skew and --p5-chat-skew-inv exact opposites so message boxes stay 0deg upright */
+  --p5-chat-skew: -14deg;
+  --p5-chat-skew-inv: 14deg;
+  --p5-sidebar-tilt: -4.5deg;
+  --p5-members-tilt: 3deg;
+  --p5-guilds-tilt: -85deg;
+  --p5-guilds-width: 82px;
+  --p5-guilds-length: 254px;
+  --p5-titlebar-height: 36px;
+
+  /* Original asset links (swap any URL here if an old host stops loading) */
+  --p5-city-bg: url("https://caffi-nate.github.io/Persona5-Weather-Forecast/dist/images/city_background_night.png");
+  --p5-members-bg: url("https://i.redd.it/fjkr8z1rp7p31.png");
+  --p5-dialog-bg: url("https://orig00.deviantart.net/c680/f/2017/270/6/f/persona_5_dialog_box_by_rodroseasons-dborar3.png");
+  --p5-logo: url("https://saysora.github.io/p5/p5.png");
+  --p5-calendar-bg: url("https://saysora.github.io/p5/calendar.jpg");
+  --p5-star-gif: url("https://saysora.github.io/p5/p5star.gif");
+  --p5-notif-gif: url("https://saysora.github.io/p5/notification.gif");
+}
+
+/* --- 3. Modern + Legacy Discord Color Tokens --- */
+:root,
+.theme-dark,
+.theme-darker,
+.theme-midnight,
+.visual-refresh.theme-dark,
+.visual-refresh .theme-dark {
+  --background-base-lowest: #0a0a0a;
+  --background-base-lower: #101010;
+  --background-base-low: #131313;
+  --background-surface-high: #111111;
+  --background-surface-higher: #181818;
+  --background-surface-highest: #0a0a0a;
+  --bg-surface-overlay: #0c0c0c;
+  --bg-surface-overlay-tmp: #181818;
+  --bg-surface-raised: #111111;
+  --background-floating: #0c0c0c;
+  --modal-background: #0a0a0a;
+  --modal-footer-background: #000000;
+  --chat-background-default: #101010;
+  --card-background-default: #141414;
+  --interactive-background-hover: rgba(204, 0, 1, 0.25);
+
+  --bg-brand: var(--theme);
+  --background-brand: var(--theme);
+  --background-accent: var(--theme);
+  --button-filled-brand-background: var(--theme);
+  --button-filled-brand-background-hover: #ffffff;
+  --control-background-primary-default: var(--theme);
+  --control-primary-background-default: var(--theme);
+  --control-primary-background-hover: #a80001;
+  --control-secondary-background-default: #161616;
+  --control-secondary-background-hover: var(--theme);
+  --checkbox-background-selected-default: var(--theme);
+  --checkbox-background-selected-hover: var(--mp-pink);
+  --radio-group-dot-foreground: #ffffff;
+  --radio-background-selected-default: var(--theme);
+  --radio-background-selected-hover: var(--mp-pink);
+  --user-profile-overlay-background: rgba(12, 12, 12, 0.92);
+  --user-profile-overlay-background-hover: rgba(204, 0, 1, 0.35);
+  --user-profile-toolbar-background: var(--theme);
+
   --background-primary: #101010;
   --background-secondary: var(--primary-alt);
   --background-secondary-alt: var(--primary-alt);
-  --background-accent: var(--theme);
   --background-tertiary: var(--theme);
-
-  /* Channel Text Area */
-  --channeltextarea-background: #fff;
-
-  /* Scrollbar */
+  --channeltextarea-background: #ffffff;
   --scrollbar-thin-thumb: var(--theme);
   --scrollbar-auto-thumb: var(--theme);
-  --scrollbar-auto-track: #222;
-
-  /* Header */
-  --header-primary: #fff !important;
-
-  /* 9A0002 */
-
-  /* Text */
+  --scrollbar-auto-track: #222222;
+  --header-primary: #ffffff !important;
   --text-link: var(--theme);
-  --text-muted: #fff;
-  /* --text-muted: #cc0001; */
-
-  /* Focus */
-  -focus-primary: #fff;
+  --text-muted: #d8d8d8;
+  --focus-primary: #ffffff;
 }
 
-/* Top Area */
-
-.chat-3bRxxu .toolbar-1t6TWx .iconWrapper-2OrFZ1 {
-  background: #000;
-  border-radius: 2px;
-  border: 2px solid #fff;
-  margin: 0 2px;
-  transform: rotate(4deg);
+/* --- 4. Base App Shell, Titlebar, Notices & Scrollbars --- */
+body,
+#app-mount,
+.appMount_gEkNtR,
+.app_QbT-Jy,
+.bg_Fd0FEH {
+  background-color: #080808;
 }
 
-.chat-3bRxxu .toolbar-1t6TWx .iconWrapper-2OrFZ1:nth-child(even) {
-  transform: rotate(-4deg);
+.systemBar_3zSH5d,
+.bar_3zSH5d {
+  background-color: #000000;
+  border-bottom: 2px solid var(--theme);
+  z-index: 40;
 }
 
-.chat-3bRxxu .toolbar-1t6TWx .iconWrapper-2OrFZ1 .icon-22AiRD {
-  padding: 1px;
-  box-sizing: border-box;
-  width: 20px;
-  height: auto;
-  color: #fff;
+/* Style server onboarding / verification / system banners instead of default blurple */
+.notice_Q02kKo,
+[class*="notice_"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid var(--theme) !important;
+  border-radius: 0 !important;
 }
 
-.chat-3bRxxu
-  .toolbar-1t6TWx
-  .iconWrapper-2OrFZ1:nth-child(2n + 3)
-  .icon-22AiRD {
-  color: var(--theme);
+.notice_Q02kKo button,
+[class*="notice_"] button {
+  background-color: var(--theme) !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  border-radius: 2px !important;
 }
 
-.chat-3bRxxu .toolbar-1t6TWx .iconWrapper-2OrFZ1:hover {
-  background: #fff;
-}
-
-.chat-3bRxxu .toolbar-1t6TWx .iconWrapper-2OrFZ1:hover .icon-22AiRD {
-  color: var(--theme);
-}
-
-.theme-dark .lookFilled-1Gx00P.colorPrimary-3b3xI6 {
-  border-radius: 2px;
-  background-color: var(--theme);
-  color: #fff;
-}
-
-.theme-dark .lookFilled-1Gx00P.colorPrimary-3b3xI6:hover {
-  background: #fff;
-  color: var(--theme);
-}
-
-/* Search & Filter */
-
-.searchBar-3dMhjb {
-  background: rgb(12, 12, 12);
-  box-shadow: 0 0 0 2px #fff;
-  border-radius: 2px;
-  color: #fff;
-}
-
-.queryContainer-RKFJW- {
-  background: #000;
-  color: #fff;
-}
-
-.queryContainer-RKFJW-.focused-2bY0OD {
-  background: rgb(12, 12, 12);
-}
-
-.queryContainer-RKFJW- .queryText-3xoOY7 strong {
-  background: #fff;
-  color: var(--mp-pink);
-  padding: 5px;
-}
-
-.queryContainer-RKFJW- .keybindShortcut-1BD6Z1 span {
-  background: var(--theme);
-  color: #fff;
-}
-
-.queryContainer-RKFJW- .keybindShortcut-1BD6Z1:active span {
-  background: #fff;
-  color: var(--theme);
-}
-
-.resultsGroup-r_nuzN {
-  border-radius: 2px;
-  border: 2px solid #fff;
-  background: #000;
-}
-
-.resultsGroup-r_nuzN .option-96V44q::after {
-  background: linear-gradient(to left, #000 80%, transparent);
-}
-
-.resultsGroup-r_nuzN .option-96V44q .plusIcon-v0BTrL {
-  color: var(--mp-pink);
-}
-
-.resultsGroup-r_nuzN .option-96V44q.selected-rZcOL- {
-  background: #fff;
-  border-radius: 2px;
-}
-
-.resultsGroup-r_nuzN .option-96V44q.selected-rZcOL-::before,
-.resultsGroup-r_nuzN .option-96V44q.selected-rZcOL-::after {
-  background: none;
-}
-
-.resultsGroup-r_nuzN .option-96V44q.selected-rZcOL-::after {
-  background: linear-gradient(90deg, rgba(35, 38, 42, 0), #fff 50%);
-}
-
-.resultsGroup-r_nuzN .option-96V44q.selected-rZcOL- .filter-3Y_im- {
-  color: var(--hp-green);
-}
-
-.resultsGroup-r_nuzN .option-96V44q.selected-rZcOL- .answer-1n6g43 {
-  color: var(--mp-pink);
-}
-
-.resultsGroup-r_nuzN .user-O3Czj0 .displayedNick-3xxvzU {
+.notice_Q02kKo button:hover,
+[class*="notice_"] button:hover {
+  background-color: #ffffff !important;
   color: var(--theme) !important;
 }
 
-/* Date */
-
-.datePicker--XZbmJ {
-  background: #000;
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-.datePicker--XZbmJ .calendarPicker-2yf6Ci {
-  background: #000;
+::-webkit-scrollbar-track {
+  background: #222222;
 }
 
-.datePicker--XZbmJ .react-datepicker {
-  /* background: #000 !important; */
-  background: #000 url(https://saysora.github.io/p5/calendar.jpg) center / cover !important;
-}
-
-.datePicker--XZbmJ .react-datepicker .react-datepicker__header {
-  border: none;
-  background: none;
-}
-
-.datePicker--XZbmJ
-  .react-datepicker
-  .react-datepicker__header
-  .react-datepicker__day-name {
-  background: #000;
-  padding: 5px 0;
-  color: #fff;
-  font-weight: 600;
-}
-
-.datePicker--XZbmJ .react-datepicker .react-datepicker__month {
-}
-
-.datePicker--XZbmJ
-  .react-datepicker
-  .react-datepicker__month
-  .react-datepicker__day {
-  background: #000;
-}
-
-.datePicker--XZbmJ
-  .react-datepicker
-  .react-datepicker__month
-  .react-datepicker__day--outside-month {
-  /* background: var(--p5-blue); */
-  /* color: #fff; */
-}
-
-.datePicker--XZbmJ
-  .react-datepicker
-  .react-datepicker__month
-  .react-datepicker__day:hover {
+::-webkit-scrollbar-thumb {
   background: var(--theme);
-  color: #fff;
+  border-radius: 2px;
 }
 
-.datePicker--XZbmJ
-  .react-datepicker
-  .react-datepicker__month
-  .react-datepicker__day.react-datepicker__day--selected {
-  color: #fff;
+/* --- 5. Left Sidebar: Red Guild Pill + Tilted Channel Panel + Corner User Wedge --- */
+.sidebar_pog62O {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative;
+  overflow: visible !important;
+  background-color: #080808 !important;
+  min-width: 262px;
+  z-index: 15;
 }
 
-.datePicker--XZbmJ
-  .react-datepicker
-  .react-datepicker__month
-  .react-datepicker__day.react-datepicker__day--selected:hover {
-  background: var(--p5-blue);
-}
-
-.datePicker--XZbmJ
-  .react-datepicker
-  .react-datepicker__month
-  .react-datepicker__day.react-datepicker__day--selected::after {
-  background: var(--p5-blue);
-}
-
-.datePicker--XZbmJ
-  .react-datepicker
-  .react-datepicker__month
-  .react-datepicker__day.react-datepicker__day--selected
-  + .datePicker--XZbmJ
-  .react-datepicker
-  .react-datepicker__month
-  .react-datepicker__day {
-  color: green;
-}
-
-.searchFilter-2ESiM3 span {
-  background: #fff;
-  color: var(--mp-pink);
-  padding: 0 2px;
-  font-weight: 700;
-}
-
-.searchAnswer-3Dz2-q span {
-  background: #fff;
-  color: var(--hp-green);
-  padding: 0 2px;
-  font-weight: 700;
-}
-
-.datePickerHint-3Q1Udw .hintValue-29ny8Z {
-  background: var(--hp-green) !important;
-  color: #fff;
-  font-weight: 700 !important;
-}
-
-/* Left Column */
-
-.guilds-1SWlCJ .tutorialContainer-2sGCg9 .wrapper-1BJsBx .childWrapper-anI2G9 {
-  background: #000 url(https://saysora.github.io/p5/p5.png) no-repeat center /
-    75%;
-}
-
-.guilds-1SWlCJ
-  .tutorialContainer-2sGCg9
-  .wrapper-1BJsBx
-  .childWrapper-anI2G9
-  svg {
+.sidebar_pog62O::after {
   display: none;
 }
 
-.guilds-1SWlCJ
-  .tutorialContainer-2sGCg9
-  .wrapper-1BJsBx.selected-bZ3Lue
-  .childWrapper-anI2G9 {
-  color: #fff;
+/* Rotated red Persona 5 guild capsule */
+.guilds_pog62O {
+  position: fixed !important;
+  left: 10px;
+  top: calc(var(--p5-titlebar-height) + 92px);
+  width: var(--p5-guilds-width) !important;
+  height: var(--p5-guilds-length) !important;
+  transform-origin: top left;
+  transform: rotate(var(--p5-guilds-tilt));
+  background-color: var(--theme) !important;
+  border: 2px solid #ffffff;
+  border-radius: 60px;
+  box-shadow: -4px 4px 0 #000000;
+  margin: 0 !important;
+  padding: 6px 0 !important;
+  mask: none !important;
+  overflow: hidden;
+  z-index: 35;
 }
 
-.guilds-1SWlCJ .lowerBadge-29hYVK {
-  background: var(--theme);
+.guilds_pog62O .scroller_5dqHTG {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 18px 0 !important;
+  border-radius: 60px;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  mask: none !important;
+  box-sizing: border-box !important;
 }
 
-.guilds-1SWlCJ .lowerBadge-29hYVK .numberBadge-2s8kKX {
-  background: var(--theme) !important;
-  color: #fff;
+.guilds_pog62O .scroller_5dqHTG::-webkit-scrollbar {
+  display: none;
+  width: 0 !important;
 }
 
-.guilds-1SWlCJ .folderIconWrapper-226oVY {
-  background: rgba(10, 10, 10, 0.5) !important;
+.guilds_pog62O .listItem_rwEpIL,
+.guilds_pog62O [class*="listItem_"] {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  overflow: visible !important;
 }
 
-.guilds-1SWlCJ .circleIconButton-jET_ig {
-  background: #fff;
+.guilds_pog62O foreignObject,
+.guilds_pog62O svg {
+  mask: none !important;
+  overflow: visible !important;
 }
 
-.guilds-1SWlCJ .circleIconButton-jET_ig svg {
+.guilds_pog62O .guildSeparator_3WHVfy {
+  background-color: #ffffff;
+  height: 2px;
+  width: 40px;
+  margin: 6px auto;
+}
+
+/* Rotate every server icon, folder icon, Home logo, add/discover button, badge & divider
+   +90deg CW once at the list-item wrapper level (net +5deg upright inside the -85deg bar).
+   No nested rotations below this so icons/folders never double-rotate to 180deg. */
+.guilds_pog62O .listItem_rwEpIL > *:not([class*="pill_"]),
+.guilds_pog62O [class*="listItem_"] > *:not([class*="pill_"]) {
+  transform: rotate(90deg) !important;
+  transform-origin: center center !important;
+}
+
+/* Tuck NEW unread indicators inside the rounded ends so they stop clipping the white border */
+.guilds_pog62O [class*="unreadMentionsIndicatorTop_"] {
+  top: 10px !important;
+  padding: 4px 6px !important;
+}
+
+.guilds_pog62O [class*="unreadMentionsIndicatorBottom_"] {
+  bottom: 10px !important;
+  padding: 4px 6px !important;
+}
+
+.guilds_pog62O [class*="unreadMentionsBar_"] {
+  background: #000000 !important;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px #ffffff, -2px -1px 0 2px #ffffff;
+}
+
+/* Persona 5 Home Button */
+.guilds_pog62O [class*="tutorialContainer_"] [class*="childWrapper_"] {
+  background: #000000 var(--p5-logo) no-repeat center / 75% !important;
+  color: #ffffff;
+}
+
+.guilds_pog62O [class*="tutorialContainer_"] [class*="childWrapper_"] svg {
+  display: none;
+}
+
+/* Badges, Folders & Add Server Buttons */
+.guilds_pog62O [class*="lowerBadge_"],
+.guilds_pog62O [class*="numberBadge_"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 1px #ffffff;
+}
+
+.guilds_pog62O [class*="folderIconWrapper_"],
+.guilds_pog62O [class*="expandedFolderIconWrapper_"],
+.guilds_pog62O [class*="folderPreviewWrapper_"] {
+  background: rgba(10, 10, 10, 0.8) !important;
+}
+
+.guilds_pog62O [class*="expandedFolderBackground_"] {
+  background: rgba(0, 0, 0, 0.45) !important;
+  border-radius: 16px !important;
+}
+
+.guilds_pog62O .circleIconButton_g8YUxD {
+  background-color: #ffffff;
   color: var(--hp-green);
 }
 
-.guilds-1SWlCJ .circleIconButton-jET_ig:hover {
-  background: var(--mp-pink);
-}
-.guilds-1SWlCJ .circleIconButton-jET_ig:hover svg {
-  color: #fff;
+.guilds_pog62O .circleIconButton_g8YUxD:hover,
+.guilds_pog62O .circleIconButton_g8YUxD.selected_g8YUxD {
+  background-color: var(--mp-pink);
+  color: #ffffff;
 }
 
-.bar-30k2ka {
-  background: #000;
+/* Tilted Channel / DM Sidebar */
+.sidebarList_pog62O {
+  flex: 1 1 auto;
+  margin: 112px 10px calc(var(--custom-app-panels-height, 114px) + 26px) 10px !important;
+  background-color: var(--primary-alt) !important;
+  border: 2px solid #000000;
   border-radius: 2px;
-  box-shadow: 0 0 0 2px #fff, -2px -1px 0 2px #fff;
+  box-shadow: 4px 4px 0 #000000;
+  transform-origin: top center;
+  transform: rotate(var(--p5-sidebar-tilt));
+  overflow: hidden;
 }
 
-/* Popout Above Guilds */
+.sidebarList_pog62O header {
+  background-color: var(--theme) !important;
+  border-bottom: 2px solid #ffffff;
+  color: #ffffff;
+}
 
-.menu-3sdvDG .scroller-3BxosC {
-  background: #000;
+.scroller_Bce46W,
+#channels {
+  background: transparent !important;
+  text-shadow: 0 0 12px #000000;
+}
+
+.name_yOdhm_ {
+  font-family: "Arsenal", "Kosugi", sans-serif;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.name_TNyK-N {
+  font-family: "Earwig Factory", "Arsenal", "Kosugi", "Yu Gothic", sans-serif !important;
+  font-size: 19px;
+  line-height: 1.15;
+  letter-spacing: 0.4px;
+}
+
+.wrapper_TNyK-N,
+.channel_zln_tS {
+  font-family: "Varela Round", "Kosugi", sans-serif;
   border-radius: 2px;
-  border: 2px solid #fff;
 }
 
-.menu-3sdvDG .scroller-3BxosC .item-1tOPte {
-  color: #fff;
-}
-
-.menu-3sdvDG .scroller-3BxosC .item-1tOPte.focused-3afm-j {
-  background: var(--theme);
-}
-
-.menu-3sdvDG
-  .scroller-3BxosC
-  .item-1tOPte:nth-child(2n + 2)
-  .iconContainer-2-XQPY
-  svg {
-  color: var(--theme) !important;
-}
-
-/* Friends Page Main Area */
-
-.friendsEmpty-1K9B4k {
-  background: rgba(10, 10, 10, 0.8);
-}
-
-.peopleList-3c4jOR {
-  background: rgba(10, 10, 10, 0.8);
-}
-
-.peopleList-3c4jOR .peopleListItem-2nzedh .avatar-3W3CeO {
-  border: 2px solid #fff;
+.wrapper_TNyK-N [class*="iconContainer_"] {
+  background: #000000;
   border-radius: 2px;
-  background: #000;
-}
-
-.peopleList-3c4jOR .peopleListItem-2nzedh:nth-child(2n + 3) .avatar-3W3CeO {
-  transform: rotate(4deg);
-}
-
-.peopleList-3c4jOR .peopleListItem-2nzedh .avatar-3W3CeO svg foreignObject {
-  mask: url();
-}
-
-.peopleList-3c4jOR .peopleListItem-2nzedh .actions-1SQwjn .actionButton-uPB8Fs {
-  border-radius: 2px;
-  background: #000;
-  border: 2px solid #fff;
-  transform: rotate(-4deg);
-  color: #fff;
-}
-
-.peopleList-3c4jOR
-  .peopleListItem-2nzedh
-  .actions-1SQwjn
-  .actionButton-uPB8Fs:nth-child(even) {
-  color: var(--theme);
-}
-
-/* Now Playing */
-
-.nowPlayingColumn-2sl4cE {
-  background: #000;
-}
-
-.nowPlayingColumn-2sl4cE .itemCard-v9viV7 {
-  background: var(--primary-alt);
-  border: 2px solid #fff;
-  border-radius: 2px;
-  transform: skew(-3deg);
-}
-
-.nowPlayingColumn-2sl4cE .itemCard-v9viV7:nth-child(even) {
-  transform: skew(3deg);
-}
-
-.nowPlayingColumn-2sl4cE .itemCard-v9viV7 .section-2gLsgF {
-  background: #101010;
-}
-
-/* Main Message Area */
-
-.chat-3bRxxu {
-  background: var(--primary-dark);
-}
-
-.chat-3bRxxu .title-3qD0b- {
-  background: var(--primary-alt);
-}
-
-.emptyChannelIcon-cc932w {
-  border-radius: 0;
-  background-color: #000;
-  border-radius: 2px;
-  border: 2px solid #fff;
-  transform: rotate(-4deg);
-}
-
-.emptyChannelIcon-cc932w svg {
-  color: #000 !important;
-}
-
-/* Messages */
-
-.message-2qnXI6 .avatar-1BDn8e {
-  border-radius: 0;
-  background-color: #000;
-
-  border: 2px solid #fff;
-  transform: rotate(-4deg) skew(3deg);
-  overflow: visible;
-}
-
-.message-2qnXI6:nth-child(even) .avatar-1BDn8e {
-  transform: rotate(-2deg) skew(3deg);
-}
-
-.message-2qnXI6 .markup-2BOw-j {
-  font-family: "Varela Round", sans-serif;
-  font-size: 0.85em;
-}
-
-.message-2qnXI6 .markup-2BOw-j span {
-  color: var(--theme);
-}
-
-.message-2qnXI6 .markup-2BOw-j span:hover {
-  background: #fff;
-  color: #000;
-}
-
-/* Message Hover Buttons */
-
-.message-2qnXI6 .buttons-cl5qTG .wrapper-2aW0bm {
-  border-radius: 0;
-  overflow: none;
-}
-
-.message-2qnXI6 .buttons-cl5qTG .wrapper-2aW0bm .button-1ZiXG9 {
-  border-radius: 2px;
-  background: #000;
-  color: #fff;
-  border: 2px solid #fff;
-  transform: rotate(4deg);
-  padding: 1px;
-}
-
-.message-2qnXI6 .buttons-cl5qTG .wrapper-2aW0bm .button-1ZiXG9:nth-child(even) {
-  transform: rotate(-4deg);
-}
-
-.message-2qnXI6 .buttons-cl5qTG .wrapper-2aW0bm .button-1ZiXG9:hover {
-  background: var(--theme);
-}
-
-.theme-dark .message-2qRu38 {
-  background: var(--primary-dark);
-  box-shadow: none;
-}
-
-.theme-dark .message-2qRu38 .disableInteraction-286MMw {
-  background: var(--primary-dark);
-}
-
-.lookFilled-1Gx00P.colorGreen-29iAKY {
-  background: var(--hp-green);
-}
-
-/* Date dividers */
-
-.divider-3_HH5L {
-  /* border-color: rgba(255, 255, 255, 0.7); */
-  border-color: #333;
-}
-
-.divider-3_HH5L .content-1o0f9g {
-  font-family: "New P5";
-  font-size: 0.75em;
-  color: #000;
-  background: #fff;
-  letter-spacing: 3px;
-  border-radius: 2px;
-  border: 2px solid #000;
-  padding: 5px;
-  transform: skew(6deg);
-}
-
-.divider-3_HH5L:nth-child(2n + 1) .content-1o0f9g {
-  transform: skew(-6deg);
-}
-
-/* User Message Area */
-
-.channelTextArea-rNsIhG > div {
-  border-radius: 0;
-  /* transform: skewX(-4deg); */
-}
-
-.channelTextArea-rNsIhG > div .inner-MADQqc {
-  /* transform: skewX(4deg); */
-}
-
-.channelTextArea-rNsIhG
-  > div
-  .inner-MADQqc
-  .textArea-12jD-V
-  .markup-2BOw-j
-  span {
-  font-size: 0.95em;
-}
-
-.textArea-12jD-V span {
-  color: #000;
-  /* font-family: "New P5"; */
-  font-family: "Varela Round", sans-serif;
-}
-
-.textArea-12jD-V .placeholder-37qJjk {
-  font-family: "Varela Round", sans-serif;
-  color: #000;
-  font-size: 0.9em;
-}
-
-.channelTextArea-rNsIhG .buttons-3JBrkn button:hover svg path {
-  fill: var(--theme);
-}
-
-.channelTextArea-rNsIhG .slateTextArea-1Mkdgw {
-  caret-color: var(--theme);
-}
-
-.channelTextArea-rNsIhG .slateTextArea-1Mkdgw .syntaxBefore-1YQ9lW,
-.channelTextArea-rNsIhG .slateTextArea-1Mkdgw .inlineCode-2ngu6Y,
-.channelTextArea-rNsIhG .slateTextArea-1Mkdgw .syntaxAfter-hcA4AH {
-  background: var(--mp-pink);
-}
-
-.channelTextArea-rNsIhG .slateTextArea-1Mkdgw .inlineCode-2ngu6Y span {
-  color: #fff;
-}
-
-/* / Command Area */
-.channelTextArea-rNsIhG .autocomplete-1vrmpx {
-  transform: skewX(-2deg);
-}
-
-.channelTextArea-rNsIhG .autocomplete-1vrmpx .autocompleteInner-zh20B_ {
-  background: var(--background-secondary);
-}
-
-.channelTextArea-rNsIhG
-  .autocomplete-1vrmpx
-  .autocompleteInner-zh20B_
-  .categorySection-231RiR
-  .wrapper-1-Fsb8 {
-  background: none;
-}
-
-.channelTextArea-rNsIhG
-  .autocomplete-1vrmpx
-  .autocompleteInner-zh20B_
-  .infoWrapper-3ekLP_
-  .colorInteractiveNormal-PB7JN3 {
-  color: #fff;
-}
-
-.channelTextArea-rNsIhG
-  .autocomplete-1vrmpx
-  .autocompleteInner-zh20B_
-  .selected-1Tbx07 {
-  background: var(--theme) !important;
-}
-
-.theme-dark .pill-2pQByF {
-  background: var(--hp-green);
-}
-
-.theme-dark .pill-2pQByF span {
-  color: #fff;
-}
-
-.newMessagesBar-265mhP {
-  border-radius: 2px;
-  background: #101010 url("https://saysora.github.io/p5/notification.gif")
-    no-repeat;
-  background-position-y: 3px;
-  background-position-x: 10px;
-  background-size: 20px;
-  box-shadow: 0 0 0 2px #fff;
-  top: 2px;
-  flex-direction: column;
-  display: inline-flex;
-  left: 50%;
-  transform: translateX(-50%);
-  right: 0;
-}
-
-/* Channel Column & Below */
-
-.flowerStar-1GeTsn {
-}
-
-.flowerStarContainer-3zDVtj .childContainer-1wxZNh svg path {
-  fill: #fff;
-}
-
-.containerDefault--pIXnN {
-  font-family: "Varela Round", sans-serif;
-}
-
-.containerDefault--pIXnN .iconContainer-1BBaeJ,
-.menu-3sdvDG .scroller-3BxosC .item-1tOPte .iconContainer-2-XQPY {
-  background: #000;
-  border-radius: 2px;
-  /* border: 1px solid #fff; */
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow: 0 0 0 2px #ffffff;
+  padding: 2px;
+  margin-right: 8px;
   transform: skewX(4deg);
 }
 
-.containerDefault--pIXnN:nth-child(even) .iconContainer-1BBaeJ {
+.wrapper_TNyK-N:nth-child(even) [class*="iconContainer_"] {
   transform: skewX(-4deg);
 }
 
-.containerDefault--pIXnN .iconContainer-1BBaeJ svg {
-  color: #fff !important;
+.wrapper_TNyK-N [class*="iconContainer_"] svg {
+  color: #ffffff !important;
 }
 
-.containerDefault--pIXnN:nth-child(2n + 3) .iconContainer-1BBaeJ svg {
+.wrapper_TNyK-N:nth-child(2n + 3) [class*="iconContainer_"] svg {
   color: var(--theme) !important;
 }
 
-.containerDefault--pIXnN:hover .iconContainer-1BBaeJ {
+.wrapper_TNyK-N:hover [class*="iconContainer_"] {
   background: var(--theme);
 }
 
-.containerDefault--pIXnN:nth-child(2n + 1):hover .iconContainer-1BBaeJ {
-  background: #fff;
+.wrapper_TNyK-N:nth-child(2n + 1):hover [class*="iconContainer_"] {
+  background: #ffffff;
 }
 
-.containerDefault--pIXnN:nth-child(2n + 1):hover .iconContainer-1BBaeJ svg {
+.wrapper_TNyK-N:nth-child(2n + 1):hover [class*="iconContainer_"] svg {
   color: var(--theme) !important;
 }
 
-.containerDefault--pIXnN.selected-3LIHYU .iconContainer-1BBaeJ {
-  background: var(--theme);
+.wrapper_TNyK-N[class*="modeSelected_"],
+.channel_zln_tS[class*="selected_"] {
+  background-color: var(--theme) !important;
 }
 
-.containerDefault--pIXnN.selected-3LIHYU .iconContainer-1BBaeJ svg {
-  color: #fff !important;
+.wrapper_TNyK-N[class*="modeSelected_"] [class*="iconContainer_"] {
+  background: #000000;
 }
 
-.containerDefault--pIXnN.selected-3LIHYU .content-1x5b-n {
+.wrapper_TNyK-N[class*="modeSelected_"] [class*="iconContainer_"] svg {
+  color: #ffffff !important;
+}
+
+/* Bottom-Left User / Voice / Quest Panels */
+.panels_pog62O {
+  --header-primary: #ffffff;
+  --header-secondary: #f2f2f2;
+  --text-normal: #ffffff;
+  --text-muted: #f2f2f2;
+  position: absolute !important;
+  left: 4px !important;
+  right: 4px !important;
+  bottom: 10px !important;
+  width: calc(100% - 8px) !important;
+  background-color: var(--theme) !important;
+  border: 2px solid #ffffff;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 4px 4px 0 #000000;
+  transform: rotate(-3deg);
+  overflow: visible !important;
+  z-index: 25;
 }
 
-.panels-j1Uci_ .flex-1xMQg5 .button-14-BFJ {
+.panels_pog62O > [class*="container_"] {
+  background: transparent !important;
+}
+
+/* Crisp black backing for stacked quest/activity cards above the user row */
+.panels_pog62O > div:not(:last-child) {
+  background-color: #0e0e0e !important;
+  border-bottom: 2px solid #ffffff;
+}
+
+.nameTag_g6VwXp,
+.panels_pog62O [class*="subtext_"] {
+  font-family: "Arsenal", "Kosugi", sans-serif;
+  font-weight: 700;
+  color: #ffffff !important;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+/* Voice Connected Dialog Box */
+.panels_pog62O [class*="connection_"] {
+  background-color: #000000;
+  background-image: var(--p5-dialog-bg);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: 2px solid #ffffff;
+  box-shadow: -3px 3px 0 #000000;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  border-radius: 2px;
   transform: rotate(2deg);
-  color: #fff;
-  border: 2px solid #fff;
-  border-radius: 2px;
 }
 
-.panels-j1Uci_ .flex-1xMQg5 .button-14-BFJ:nth-child(even) {
+/* Mute / Deafen / Settings Buttons */
+.panels_pog62O button[aria-label] {
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 2px;
+  margin: 0 1px;
+  padding: 2px;
+  background: #000000;
+  transform: rotate(2deg);
+}
+
+.panels_pog62O button[aria-label]:nth-child(even) {
   transform: rotate(-4deg);
 }
 
-.panels-j1Uci_ .flex-1xMQg5 .button-14-BFJ:hover {
-  background: #fff;
+.panels_pog62O button[aria-label]:hover {
+  background: #ffffff;
   color: var(--theme);
 }
 
-/* For funs */
-
-.avatarSpeaking-2IGMRN {
-  box-shadow: inset 0 0 0 2px var(--hp-green),
-    inset 0 0 0 3px var(--background-secondary);
-}
-
-/* Activity Panel */
-
-.activityPanel-28dQGo .body-GmmuPm {
+/* Activity Panel Comic Bubble */
+.panels_pog62O [class*="activityPanel_"] [class*="body_"] {
   position: relative;
   background: var(--theme);
-  border: 2px solid #fff;
+  border: 2px solid #ffffff;
   transform: skewY(2deg);
 }
 
-.activityPanel-28dQGo .body-GmmuPm svg {
-  color: #fff;
+.panels_pog62O [class*="activityPanel_"] [class*="body_"] svg {
+  color: #ffffff;
 }
 
-.activityPanel-28dQGo .body-GmmuPm::after {
+.panels_pog62O [class*="activityPanel_"] [class*="body_"]::after {
   content: "";
   position: absolute;
   width: 0;
   height: 0;
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
-  border-top: 10px solid #fff;
-  left: 90%;
+  border-top: 10px solid #ffffff;
+  left: 88%;
   top: 100%;
 }
 
-/* Right Members Area */
-/* Commented since this doesn't work with the Earwig Factory font */
-/* .member-3-YXUe .name-uJV0GL {
-  font-weight: 600;
-} */
-
-/* User Popup */
-
-.userPopout-3XzG_A {
-  font-weight: 700;
+/* --- 6. Main Content Shell, Chat Header & Search --- */
+.sidebar_pog62O + main,
+.sidebar_pog62O + div {
+  overflow: hidden;
+  border-radius: 0;
 }
 
-.userPopout-3XzG_A .header-2BwW8b {
-  background: var(--theme);
-  background: #fff url(https://saysora.github.io/p5/p5star.gif) center center;
+.container_ybUK7Z.themed_ybUK7Z,
+.chat_z_gUBg .title_ybUK7Z {
+  background: var(--primary-alt) !important;
+  border-bottom: 2px solid #ffffff;
 }
 
-.userPopout-3XzG_A .avatarWrapper-3H_478 svg foreignObject img {
-  mask: url();
+.children_ybUK7Z::after,
+.chatGradient_8AE1Qq,
+.chatGradientBase_8AE1Qq {
+  background: transparent !important;
+}
+
+/* Header Toolbar Icons */
+.container_ybUK7Z [class*="toolbar_"] [class*="iconWrapper_"] {
+  background: #000000;
+  border-radius: 2px;
+  border: 2px solid #ffffff;
+  margin: 0 2px;
   transform: rotate(4deg);
 }
 
-.userPopout-3XzG_A .avatarWrapper-3H_478 .avatarHint-1qgaV3 foreignObject {
-  mask: url();
+.container_ybUK7Z [class*="toolbar_"] [class*="iconWrapper_"]:nth-child(even) {
+  transform: rotate(-4deg);
 }
 
-.userPopout-3XzG_A .avatarWrapper-3H_478 .avatarHint-1qgaV3 foreignObject img {
-  transform: rotate(4deg);
+.container_ybUK7Z [class*="toolbar_"] [class*="iconWrapper_"] svg {
+  padding: 1px;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  color: #ffffff;
 }
 
-.userPopout-3XzG_A .header-2BwW8b .headerText-2sdzFM {
-  background: #fff;
+.container_ybUK7Z [class*="toolbar_"] [class*="iconWrapper_"]:nth-child(2n + 3) svg {
+  color: var(--theme);
+}
+
+.container_ybUK7Z [class*="toolbar_"] [class*="iconWrapper_"]:hover {
+  background: #ffffff;
+}
+
+.container_ybUK7Z [class*="toolbar_"] [class*="iconWrapper_"]:hover svg {
+  color: var(--theme);
+}
+
+/* Search Bar & Results Dropdown */
+.search_i16Ad0 [class*="searchBar_"] {
+  background: rgb(12, 12, 12);
+  box-shadow: 0 0 0 2px #ffffff;
   border-radius: 2px;
-  border: 2px solid #000;
-  padding: 2px;
-  transform: skewY(3deg);
-  color: var(--theme);
+  color: #ffffff;
 }
 
-.userPopout-3XzG_A .header-2BwW8b .headerText-2sdzFM .headerName-fajvi9 {
-  color: var(--theme);
-}
-
-.userPopout-3XzG_A .header-2BwW8b .headerText-2sdzFM .username-2b1r56 {
-  color: var(--theme);
-}
-
-.userPopout-3XzG_A .header-2BwW8b .headerText-2sdzFM .username-2b1r56 + span {
-  color: #000;
-}
-.userPopout-3XzG_A .header-2BwW8b .customStatus-1bh2V9 {
-  display: inline-block;
-  color: #fff;
-  background: var(--theme);
-  padding: 2px 5px;
+.container__55c99 {
+  background: #000000 !important;
+  border: 2px solid #ffffff;
   border-radius: 2px;
-  border: 2px solid #000;
-  transform: skewY(2.5deg);
 }
 
-.userPopout-3XzG_A .activityUserPopout-2yItg2 {
-  background: var(--theme);
+.queryContainer__55c99 {
+  background: #000000;
+  color: #ffffff;
 }
 
-.userPopout-3XzG_A .activityUserPopout-2yItg2 .headerTextNormal-2mGWX3 {
-  background: #fff;
-  border-radius: 2px;
-  border: 2px solid #000;
-  color: var(--theme);
-  display: flex;
-  justify-content: center;
-}
-
-.userPopout-3XzG_A .body-3iLsc4,
-.userPopout-3XzG_A .footer-1fjuF6 {
+.queryContainer__55c99.focused__55c99 {
   background: rgb(12, 12, 12);
 }
 
-.userPopout-3XzG_A .textarea-2r0oV8,
-.userPopout-3XzG_A .footer-1fjuF6 .inputWrapper-31_8H8 input {
-  border-color: var(--theme);
-  background: rgba(50, 50, 50, 0.1);
+.queryContainer__55c99 strong {
+  background: #ffffff;
+  color: var(--mp-pink);
+  padding: 2px 5px;
 }
 
-.userPopout-3XzG_A .textarea-2r0oV8:focus,
-.userPopout-3XzG_A .footer-1fjuF6 .inputWrapper-31_8H8 input:focus {
-  background: #000;
-  border-color: #fff;
+.option__16eb0::after {
+  background: linear-gradient(to left, #000000 80%, transparent);
 }
 
-/* New Server */
-
-.container-1CE3eW {
-  background: #000;
-  border: 2px solid #fff;
-  transform: skewX(-1deg);
-}
-
-.container-1CE3eW .flex-1xMQg5 {
-  background: #000;
-  border-top: 0;
-}
-
-.container-1CE3eW .colorHeaderPrimary-26Jzh- {
-  color: var(--theme);
-  background: #fff;
-  padding: 5px 15px;
-  border: 2px solid var(--theme);
-  border-radius: 2px;
-  transform: skewX(2deg);
-}
-
-.container-1CE3eW .colorHeaderSecondary-3Sp3Ft {
-  color: #fff;
-}
-
-.container-1CE3eW .container-UC8Ug1 {
-  background: var(--theme);
-  border: 2px solid #fff;
-  border-radius: 2px;
-  display: inline-flex;
-  transform: skewX(3deg);
-  position: relative;
-}
-
-.container-1CE3eW .container-UC8Ug1 .colorStandard-2KCXvj,
-.container-1CE3eW .flex-1xMQg5 .colorStandard-2KCXvj {
-  color: #fff;
-}
-
-.container-1CE3eW .container-UC8Ug1 .colorStandard-2KCXvj::after {
-  content: "";
-  position: absolute;
-  top: calc(50% - 6px);
-  right: 25px;
-  width: 11px;
-  height: 11px;
-
-  border-right: 2px solid #fff;
-  border-bottom: 2px solid #fff;
-  transform: rotate(-45deg);
-}
-
-.container-1CE3eW .container-UC8Ug1 .arrow-hynWUl {
-  display: none;
-  color: #fff !important;
-  /* opacity: 0; */
-}
-
-.container-1CE3eW .flex-1xMQg5 .footerButton-ayFTfX {
-  background: var(--mp-pink);
-}
-
-.container-1CE3eW .flex-1xMQg5 .footerButton-ayFTfX:hover {
-  background: var(--hp-green);
-}
-
-/* Big Profile */
-
-/* Nickname Popup */
-.focusLock-Ns3yie .root-1gCeng {
-  border-radius: 2px;
-  border: 2px solid #fff;
-}
-
-.focusLock-Ns3yie .modal-2VIBV8 {
-  background: #000;
-}
-
-.focusLock-Ns3yie,
-.focusLock-Ns3yie .modal-2VIBV8 .close-hZ94c6 {
-  top: 0;
-}
-
-.focusLock-Ns3yie form {
-  background: #000;
-}
-
-.focusLock-Ns3yie form .title-3sZWYQ {
-  display: inline-flex;
-  background: #fff;
-  padding: 5px 10px;
-  border-radius: 2px;
-  border: 2px solid var(--theme);
-  color: #000;
-  flex: 0 0 auto;
-  margin: 5px auto;
-  transform: skewX(4deg);
-}
-
-.focusLock-Ns3yie form .input-cIJ7To {
-  background: #fff;
-  color: #000;
-  border-radius: 2px;
-}
-
-.focusLock-Ns3yie form .input-cIJ7To::placeholder {
-  color: var(--theme);
-}
-
-.focusLock-Ns3yie form .input-cIJ7To:focus {
-  border-color: var(--theme);
-}
-
-.focusLock-Ns3yie form .reset-2ikQ30 {
+.option__16eb0 [class*="plusIcon_"] {
   color: var(--mp-pink);
 }
 
-.focusLock-Ns3yie .item-26Dhrx,
-.focusLock-Ns3yie .item-26Dhrx .info-3LOr12 {
-  background: #000;
-}
-
-.focusLock-Ns3yie .item-26Dhrx:hover,
-.focusLock-Ns3yie .item-26Dhrx:hover .info-3LOr12 {
-  background: rgba(10, 10, 10, 0.8);
-}
-
-.focusLock-Ns3yie .item-26Dhrx .radioBar-bMNUI- > svg path,
-.focusLock-Ns3yie .item-26Dhrx .radioBar-bMNUI- > svg circle {
-  fill: var(--theme);
-}
-
-.focusLock-Ns3yie .flex-1xMQg5 {
-  background: #000;
-}
-
-.focusLock-Ns3yie .flex-1xMQg5 .button-38aScr {
-  background: #000;
-  border: 2px solid #fff;
+.option__16eb0[aria-selected="true"],
+.option__16eb0[class*="selected_"] {
+  background: #ffffff !important;
+  color: #000000 !important;
   border-radius: 2px;
-  margin: 0 5px;
+}
+
+.option__16eb0[aria-selected="true"]::after,
+.option__16eb0[class*="selected_"]::after {
+  background: linear-gradient(90deg, transparent, #ffffff 50%);
+}
+
+.option__16eb0[aria-selected="true"] [class*="filter_"] {
+  color: var(--hp-green);
+}
+
+.option__16eb0[aria-selected="true"] [class*="answer_"] {
+  color: var(--mp-pink);
+}
+
+.option__16eb0 [class*="displayedNick_"] {
+  color: var(--theme) !important;
+}
+
+.searchFilter_tknKcK {
+  background: #ffffff !important;
+  color: var(--mp-pink) !important;
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+.searchAnswer_tknKcK {
+  background: #ffffff !important;
+  color: var(--hp-green) !important;
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+/* Search Calendar Picker */
+.calendarPicker_7yAVe6 {
+  background: #000000;
+}
+
+.calendarPicker_7yAVe6 .react-datepicker {
+  background: #000000 var(--p5-calendar-bg) center / cover !important;
+  border: 2px solid #ffffff;
+}
+
+.calendarPicker_7yAVe6 .react-datepicker__header {
+  border: none;
+  background: none;
+}
+
+.calendarPicker_7yAVe6 .react-datepicker__day-name {
+  background: #000000;
+  padding: 5px 0;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.calendarPicker_7yAVe6 .react-datepicker__day {
+  background: #000000;
+  border-color: #222222 !important;
+}
+
+.calendarPicker_7yAVe6 .react-datepicker__day:hover {
+  background: var(--theme) !important;
+  color: #ffffff !important;
+}
+
+.calendarPicker_7yAVe6 .react-datepicker__day--selected,
+.calendarPicker_7yAVe6 .react-datepicker__day--selected::after,
+.calendarPicker_7yAVe6 .react-datepicker__day--selected:hover {
+  background: var(--p5-blue) !important;
+  color: #ffffff !important;
+}
+
+.calendarPicker_7yAVe6 [class*="hintValue_"] {
+  background: var(--hp-green) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* --- 7. Chat Area: Diagonal Spine with 100% Upright Message Boxes --- */
+.chat_z_gUBg {
+  background: var(--primary-dark);
+}
+
+.chatContent_z_gUBg {
+  background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.72)), var(--p5-city-bg) center / cover no-repeat !important;
+  overflow: hidden !important;
+}
+
+.messagesWrapper_8AE1Qq {
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+/* Extra bottom clearance so the typing indicator never sits on top of the latest message */
+.messagesWrapper_8AE1Qq > [class*="scroller_"] {
+  width: calc(100% - clamp(90px, 13vw, 155px)) !important;
+  margin: 0 auto !important;
+  padding: 12px 48px 44px 10px !important;
+  box-sizing: border-box !important;
+  transform-origin: center center !important;
+  transform: skewX(var(--p5-chat-skew)) !important;
+  overflow-x: hidden !important;
+}
+
+.messagesWrapper_8AE1Qq > [class*="scroller_"]::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+}
+
+/* Counter-skew each message box around top-left: left edges stay glued to the diagonal spine,
+   while text, embeds, avatars, and hover buttons sit 0deg upright */
+.messagesWrapper_8AE1Qq > [class*="scroller_"] li[id^="chat-messages-"] > div,
+.messagesWrapper_8AE1Qq > [class*="scroller_"] [role="separator"],
+.messagesWrapper_8AE1Qq > [class*="scroller_"] .divider_SY_P2T,
+.messagesWrapper_8AE1Qq > [class*="scroller_"] .container_w6h4R2,
+.messagesWrapper_8AE1Qq > [class*="scroller_"] [class*="emptyChannelIcon_"] {
+  transform-origin: top left !important;
+  transform: skewX(var(--p5-chat-skew-inv)) !important;
+}
+
+.messagesWrapper_8AE1Qq > [class*="scroller_"] li[id^="chat-messages-"] > div {
+  width: 100% !important;
+  max-width: 640px !important;
+  margin-left: 0 !important;
+  box-sizing: border-box !important;
+}
+
+[class*="emptyChannelIcon_"] {
+  border-radius: 2px !important;
+  background-color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Message Avatars (crisp white 2px square frames; skips tiny reply preview avatars) */
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] > div > [class*="contents_"] > img[class*="avatar_"] {
+  border-radius: 2px !important;
+  background-color: #000000 !important;
+  border: 2px solid #ffffff !important;
+  box-sizing: border-box !important;
+  transform: rotate(-4deg) !important;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"]:nth-child(even) > div > [class*="contents_"] > img[class*="avatar_"] {
+  transform: rotate(-2deg) !important;
+}
+
+/* Message Typography, Timestamps & Reply Previews */
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="markup_"] {
+  font-family: "Varela Round", "Arsenal", "Kosugi", sans-serif;
+  font-size: 0.9em;
+  color: #f4f4f4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="timestamp_"] {
+  color: #c2c2c2 !important;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="repliedTextPreview_"] {
+  color: #dadada !important;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="markup_"] a,
+.messagesWrapper_8AE1Qq .wrapper_d4fa29,
+.messagesWrapper_8AE1Qq .roleMention_ku1OHH {
+  color: var(--theme);
+  font-weight: 700;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="markup_"] a:hover,
+.messagesWrapper_8AE1Qq .wrapper_d4fa29:hover,
+.messagesWrapper_8AE1Qq .roleMention_ku1OHH:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="username_"] {
+  font-family: "Arsenal", "Kosugi", sans-serif;
+  font-weight: 700;
+}
+
+/* Upright Hover Action Buttons */
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="buttons_"] [class*="wrapper_"] {
+  border-radius: 0;
+  overflow: visible;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="buttons_"] [class*="wrapper_"] [class*="button_"] {
+  border-radius: 2px;
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  transform: rotate(4deg);
+  padding: 2px;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="buttons_"] [class*="wrapper_"] [class*="button_"]:nth-child(even) {
+  transform: rotate(-4deg);
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="buttons_"] [class*="wrapper_"] [class*="button_"]:hover {
+  background: var(--theme);
+}
+
+/* Date Dividers */
+.divider_SY_P2T,
+.messagesWrapper_8AE1Qq [role="separator"] {
+  border-color: #333333;
+  max-width: 640px;
+}
+
+.divider_SY_P2T .content_4TfzT5,
+.messagesWrapper_8AE1Qq [role="separator"] [class*="content_"] {
+  font-family: "New P5", "Arsenal", sans-serif;
+  font-size: 0.78em;
+  color: #000000;
+  background: #ffffff;
+  letter-spacing: 3px;
+  border-radius: 2px;
+  border: 2px solid #000000;
+  padding: 4px 8px;
+  transform: skewX(6deg);
+}
+
+.divider_SY_P2T:nth-child(2n + 1) .content_4TfzT5,
+.messagesWrapper_8AE1Qq [role="separator"]:nth-child(2n + 1) [class*="content_"] {
+  transform: skewX(-6deg);
+}
+
+/* New Messages & Jump to Present Bars */
+.newMessagesBar_j9Vvzj {
+  border-radius: 2px;
+  background: #101010 var(--p5-notif-gif) no-repeat 10px center / 20px;
+  border: 2px solid #ffffff;
+  box-shadow: 3px 3px 0 #000000;
+  padding-left: 36px;
+}
+
+.jumpToPresentBar_j9Vvzj {
+  border-radius: 2px 2px 0 0;
+  background: var(--theme);
+  border: 2px solid #ffffff;
+  border-bottom: none;
+}
+
+/* --- 8. Message Input Box, Typing Indicator Pill & Autocomplete --- */
+.form_z_gUBg {
+  background: transparent !important;
+  border-top: none;
+  box-shadow: none;
+  margin: 22px clamp(14px, 3vw, 28px) 10px !important;
+  padding: 0;
+}
+
+.form_z_gUBg::before,
+.form_z_gUBg::after {
+  display: none;
+}
+
+/* Solid Persona 5 pill for typing / slowmode indicator so it never blurs over messages */
+.base_U9Tvvz,
+.form_z_gUBg [class*="typing_"] {
+  top: -22px !important;
+  height: 20px !important;
+  line-height: 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  width: fit-content !important;
+  max-width: calc(100% - 12px) !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 2px !important;
+  padding: 0 8px !important;
+  box-shadow: 2px 2px 0 var(--theme) !important;
+  z-index: 5 !important;
+}
+
+.typingDots_U9Tvvz,
+.cooldownWrapper_bbCgC2 {
+  background: transparent !important;
+  color: #ffffff !important;
+  padding-right: 0.25rem;
+}
+
+.channelTextArea_z_gUBg,
+.channelTextArea_2x8-Qn {
+  background: transparent !important;
+}
+
+.stackedBars_2x8-Qn {
+  background: #111111 !important;
+  color: #ffffff;
+  border: 2px solid var(--theme);
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+  transform: skewX(-4deg);
+}
+
+/* Override icon tokens locally so +, Gift, GIF, Sticker, Emoji, App & Send pop on white */
+.scrollableContainer_2x8-Qn {
+  --interactive-normal: #111111;
+  --interactive-hover: var(--theme);
+  --interactive-active: var(--theme);
+  --interactive-icon-default: #111111;
+  --icon-default: #111111;
+  --icon-subtle: #111111;
+  --text-normal: #000000;
+  background-color: #ffffff !important;
+  border: 2px solid var(--theme);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 #000000;
+  transform: skewX(-4deg);
+}
+
+.scrollableContainer_2x8-Qn [class*="inner_"] {
+  transform: skewX(4deg);
+}
+
+.scrollableContainer_2x8-Qn [class*="slateTextArea_"],
+.scrollableContainer_2x8-Qn [class*="textArea_"] [data-slate-string="true"],
+.scrollableContainer_2x8-Qn [class*="placeholder_"] {
+  color: #000000 !important;
+  font-family: "Varela Round", "Kosugi", sans-serif;
+  caret-color: var(--theme);
+}
+
+.scrollableContainer_2x8-Qn [class*="inlineCode_"] {
+  background: var(--mp-pink) !important;
+  color: #ffffff !important;
+}
+
+.scrollableContainer_2x8-Qn button,
+.scrollableContainer_2x8-Qn .buttons_2x8-Qn button,
+.scrollableContainer_2x8-Qn [class*="attachButton_"] svg,
+.scrollableContainer_2x8-Qn .buttons_2x8-Qn svg {
+  color: #111111 !important;
+}
+
+.scrollableContainer_2x8-Qn button:hover,
+.scrollableContainer_2x8-Qn .buttons_2x8-Qn button:hover,
+.scrollableContainer_2x8-Qn [class*="attachButton_"]:hover svg,
+.scrollableContainer_2x8-Qn .buttons_2x8-Qn button:hover svg {
+  color: var(--theme) !important;
+}
+
+.form_z_gUBg button[class*="colorBrand_"],
+.form_z_gUBg button[class*="colorPrimary_"] {
+  background-color: var(--theme) !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  border-radius: 2px !important;
+}
+
+/* Slash Command / Mention Autocomplete */
+.autocomplete_CAMiwx {
   transform: skewX(-2deg);
+  background-color: var(--background-secondary) !important;
+  border: 2px solid #ffffff;
+  border-radius: 2px;
 }
 
-.focusLock-Ns3yie .flex-1xMQg5 .colorBrand-3pXr91 {
-  background: #fff;
-  color: var(--theme);
+.clickable_CAMiwx[aria-selected="true"] > .base_CAMiwx,
+.clickable_CAMiwx[aria-disabled="false"] > .base_CAMiwx:hover {
+  background-color: var(--theme) !important;
+  color: #ffffff !important;
 }
 
-.focusLock-Ns3yie .flex-1xMQg5 .colorBrand-3pXr91:hover {
+/* --- 9. Tilted Member List with Starry Edge-to-Edge BG & Black Cutout Names --- */
+.membersWrap_86es0b {
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+.container_86es0b {
+  background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), var(--p5-members-bg) center / cover no-repeat !important;
+  border-left: 2px solid #000000;
+  overflow: hidden !important;
+}
+
+.members_86es0b {
+  background: transparent !important;
+  transform-origin: center center !important;
+  transform: rotate(var(--p5-members-tilt)) !important;
+  padding: 20px 26px 24px 18px !important;
+  box-sizing: border-box !important;
+}
+
+.member_86es0b,
+.member_Iy0c7A {
+  background: transparent !important;
+}
+
+.members_86es0b .membersGroup_86es0b,
+.members_86es0b [class*="membersGroup_"] {
+  font-family: "Arsenal", "Kosugi", sans-serif !important;
+  font-weight: 700;
+  color: #ffffff !important;
+  background-color: rgba(0, 0, 0, 0.88);
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 6px;
+  margin: 12px 0 4px 6px;
+  border-radius: 1px;
+}
+
+.members_86es0b .subText_J1Adu_,
+.members_86es0b [class*="subText_"] {
+  font-family: "Arsenal", "Kosugi", sans-serif !important;
+  color: #f4f4f4;
+  background-color: rgba(0, 0, 0, 0.58);
+  padding: 0 4px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 1px;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+/* Black cutout strip behind every member name */
+.members_86es0b .nameAndDecorators_J1Adu_,
+.members_86es0b [class*="nameAndDecorators_"] {
+  font-family: "Earwig Factory", "Arsenal", "Kosugi", "Yu Gothic", sans-serif !important;
+  font-size: 15px;
+  line-height: 1.15;
+  background-color: #000000 !important;
+  padding: 1px 5px !important;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 1px;
+}
+
+.member_86es0b[class*="offline_"] {
+  opacity: 0.55;
+}
+
+.avatar_J1Adu_ svg {
+  height: 32px;
+}
+
+.avatarSpeaking__44b0c,
+.border_NdapwK.speaking_f910d0 {
+  box-shadow: inset 0 0 0 2px var(--hp-green), inset 0 0 0 3px var(--background-secondary);
+}
+
+/* --- 10. Friends List & Active Now --- */
+.tabBody_zrUwGA {
+  background: rgba(10, 10, 10, 0.85);
+}
+
+.nowPlayingColumn_zrUwGA {
+  background: #000000;
+}
+
+[class*="peopleListItem_"] {
+  transform: skewX(-3deg);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+[class*="peopleListItem_"] [class*="avatar_"] {
+  border: 2px solid #ffffff;
+  border-radius: 2px;
+  background: #000000;
+}
+
+[class*="peopleListItem_"]:nth-child(2n + 3) [class*="avatar_"] {
+  transform: rotate(4deg);
+}
+
+.actionButton_5GqXgh {
+  border-radius: 2px !important;
+  background: #000000 !important;
+  border: 2px solid #ffffff;
+  transform: rotate(-4deg);
+  color: #ffffff !important;
+}
+
+.actionButton_5GqXgh:nth-child(even) {
+  color: var(--theme) !important;
+}
+
+.nowPlayingColumn_zrUwGA [class*="itemCard_"] {
+  background: var(--primary-alt);
+  border: 2px solid #ffffff;
+  border-radius: 2px;
+  transform: skewX(-3deg);
+}
+
+.nowPlayingColumn_zrUwGA [class*="itemCard_"]:nth-child(even) {
+  transform: skewX(3deg);
+}
+
+.inset_ERB-Vv {
+  background: #101010 !important;
+}
+
+/* --- 11. Context Menus, Profile Popouts, Modals & Settings --- */
+[class*="menu_"] [class*="scroller_"] {
+  background: #000000;
+  border-radius: 2px;
+  border: 2px solid #ffffff;
+}
+
+[class*="menu_"] [class*="item_"] {
+  color: #ffffff;
+}
+
+[class*="menu_"] [class*="item_"][class*="focused_"] {
   background: var(--theme);
-  color: #fff;
+  color: #ffffff;
 }
 
-/* Notification Settings */
-
-.focusLock-Ns3yie .content-1LAB8Z {
-  background: #000;
+[class*="menu_"] [class*="item_"] [class*="iconContainer_"] {
+  background: #000000;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
+  transform: skewX(4deg);
 }
 
-/* Voice */
-
-.slider-1PF9SW {
+[class*="menu_"] [class*="item_"]:nth-child(2n + 2) [class*="iconContainer_"] svg {
+  color: var(--theme) !important;
 }
 
-.slider-1PF9SW .track-11EASc {
+.outer_P1YEjQ {
+  border: 2px solid #ffffff;
+  border-radius: 2px;
+  background: #0c0c0c;
+  font-weight: 700;
 }
 
-.slider-1PF9SW .bar-2Qqk5Z {
-  background: #fff;
+.outer_P1YEjQ .inner_P1YEjQ {
+  background-image: linear-gradient(rgba(12, 12, 12, 0.85), rgba(12, 12, 12, 0.92)), var(--p5-star-gif);
+  background-position: center;
 }
 
-.slider-1PF9SW .barFill-23-gu- {
-  background: var(--p5-blue);
+.outer_P1YEjQ .roleName_nie4FD {
+  font-family: "Arsenal", "Kosugi", sans-serif;
 }
 
-.slider-1PF9SW .grabber-3mFHz2 {
-  background: var(--p5-blue);
+.outer_P1YEjQ .activityName_ZbIvmP {
+  color: #ffffff;
 }
 
-/* Everyone popup */
-
-.theme-dark .everyonePopout-nEbJY3 {
-  background: var(--theme);
+.layer_C_WHpX .root__KoJTP {
+  background: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 2px;
+  box-shadow: 6px 6px 0 var(--theme);
 }
 
-.theme-dark .everyonePopout-nEbJY3 .button-1VQp89 {
-  color: #fff;
-  border-color: #fff;
+.root__KoJTP form [class*="title_"],
+.root__KoJTP [class*="header_"] h1 {
+  color: #ffffff;
+  font-family: "Arsenal", "Kosugi", sans-serif;
 }
 
-.theme-dark .everyonePopout-nEbJY3 .colorStandard-2KCXvj {
-  color: #fff;
+.root__KoJTP .input_b-mzk1 {
+  background: #ffffff;
+  color: #000000;
+  border-radius: 2px;
+  border: 2px solid var(--theme);
 }
 
-.theme-dark .everyonePopout-nEbJY3 .lookFilled-1Gx00P {
-  background: #fff;
-  color: var(--theme);
-}
-
-/* File Upload Popup */
-
-.theme-dark .uploadModal-2ifh8j {
-  background: #000;
-  box-shadow: 0 0 0 2px #fff;
+[class*="uploadModal_"] {
+  background: #000000 !important;
+  box-shadow: 0 0 0 2px #ffffff;
   border-radius: 2px;
   transform: skewY(-1deg);
 }
 
-.theme-dark .uploadModal-2ifh8j .inner-3nWsbo {
-  background: #000;
+[class*="everyonePopout_"] {
+  background: var(--theme) !important;
+  color: #ffffff;
+  border: 2px solid #ffffff;
 }
 
-.theme-dark .uploadModal-2ifh8j .inner-3nWsbo .icon-kyxXVr {
+.lookFilled__3f413 {
   border-radius: 2px;
-  box-shadow: 0 0 0 2px #fff;
-  transform: skewX(2deg);
 }
 
-.theme-dark .uploadModal-2ifh8j .inner-3nWsbo .description-2ug5H_ {
-  background: var(--theme);
-  border-radius: 2px;
-  box-shadow: 0 0 0 2px #fff;
-  transform: skewX(-5deg) scale(0.92);
-  padding: 5px !important;
-  margin: 10px 0;
+button.lookFilled__3f413[class*="colorPrimary_"],
+button.lookFilled__3f413[class*="colorBrand_"] {
+  background-color: var(--theme);
+  color: #ffffff;
+  border: 2px solid #ffffff;
 }
 
-.theme-dark
-  .uploadModal-2ifh8j
-  .inner-3nWsbo
-  .channelTextAreaUpload-3t7EIx
-  .scrollableContainer-2NUZem {
-  background: #fff;
-  border-radius: 2px;
-  box-shadow: 0 0 0 2px var(--theme);
-}
-
-.theme-dark .uploadModal-2ifh8j .footer-3mqk7D {
-  background: #000;
-  box-shadow: none;
-}
-
-.theme-dark .uploadModal-2ifh8j .footer-3mqk7D .button-38aScr {
-  border-radius: 2px;
-  background: #fff;
+button.lookFilled__3f413[class*="colorPrimary_"]:hover,
+button.lookFilled__3f413[class*="colorBrand_"]:hover {
+  background-color: #ffffff;
   color: var(--theme);
-  margin: 0 5px;
-  box-shadow: 0 0 0 2px var(--theme);
 }
 
-.theme-dark
-  .uploadModal-2ifh8j
-  .footer-3mqk7D
-  .inputDefault-3JxKJ2:checked
-  + .checkbox-1ix_J3 {
-  border-color: var(--mp-pink) !important;
+button.lookFilled__3f413[class*="colorGreen_"] {
+  background-color: var(--hp-green);
+  color: #000000;
 }
 
-.theme-dark
-  .uploadModal-2ifh8j
-  .footer-3mqk7D
-  .inputDefault-3JxKJ2:checked
-  + .checkbox-1ix_J3
-  svg
-  path {
-  fill: var(--mp-pink) !important;
+[class*="slider_"] [class*="bar_"] {
+  background: #ffffff;
 }
 
-.theme-dark .uploadModal-2ifh8j .footer-3mqk7D .button-38aScr:hover {
-  background: var(--mp-pink);
-  color: #fff;
-  box-shadow: 0 0 0 2px #fff;
+[class*="slider_"] [class*="barFill_"],
+[class*="slider_"] [class*="grabber_"] {
+  background: var(--p5-blue);
 }
 
-.theme-dark
-  .uploadModal-2ifh8j
-  .footer-3mqk7D
-  .button-38aScr[type="submit"]:hover {
-  background: var(--theme);
-  color: #fff;
-}
-
-.toolbar-2bjZV7 {
-  background: #000;
+[class*="slateContainer_"] [class*="toolbar_"],
+[class*="toolbar_"][role="toolbar"] {
+  background: #000000;
   border-radius: 2px;
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow: 0 0 0 2px #ffffff;
   transform: skewY(2deg);
 }
 
-.toolbar-2bjZV7 .button-qqmJ7w {
-  transform: scale(0.9);
+[class*="botTag_"] {
+  background: var(--mp-pink) !important;
+  color: #ffffff !important;
 }
 
-.toolbar-2bjZV7 .button-qqmJ7w svg {
+[class*="botTagVerified_"] {
+  color: #ffffff !important;
 }
 
-.toolbar-2bjZV7 .button-qqmJ7w:hover svg {
-  color: var(--theme);
+.embed_XyW1ZT {
+  border-radius: 2px;
+  border: 2px solid #222222;
 }
 
-/* Tags */
-
-.botTag-3W9SuW,
-.bot-2Fta1w,
-.botTag-1un5a6 {
-  background: var(--mp-pink);
+.standardSidebarView_jnk11m {
+  background: rgba(10, 10, 10, 0.94) !important;
 }
 
-.botTag-3W9SuW span,
-.bot-2Fta1w span,
-.botTag-1un5a6 span {
-  color: #fff;
+.standardSidebarView_jnk11m .sidebarRegion_jnk11m {
+  background: var(--primary-alt) !important;
+  border-right: 2px solid #ffffff;
 }
 
-.botTagVerified-1klIIt {
-  color: #fff;
+.standardSidebarView_jnk11m .contentRegion_jnk11m {
+  background: #0c0c0c !important;
+}
+
+.keybind_e76OBR {
+  color: #ffffff !important;
 }
