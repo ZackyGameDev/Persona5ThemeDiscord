@@ -1,2 +1,2 @@
 ![image](https://user-images.githubusercontent.com/58615455/211143446-5f0029d5-472b-4381-9c21-999d83a36dee.png)
-###### After months of discord updates, this theme file is now incompatible with the current discord version. I do not have any plans to update it. The image above shows a screenshot of the theme with the old discord version
+###### After months of discord updates, the original theme I created in 2021 which you see here no longer works with modern discord. The file available here is a port created using generative AI models. It preserves my original designs and structure from 2021, trying to patch it to work with new discord layouts.
