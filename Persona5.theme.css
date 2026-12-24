@@ -2,7 +2,7 @@
  * @name Persona5
  * @author Zacky#9543 (color base by saysora; Visual Refresh update)
  * @description A stylish theme capturing the aesthetics of Persona 5, updated for modern Discord & Vencord.
- * @version 1.2.0
+ * @version 1.5.0
  * @source https://github.com/ZackyGameDev/Persona5ThemeDiscord
  */
 
@@ -43,15 +43,15 @@
 :root {
   --p5-primary: #cc0001;
   --theme: var(--p5-primary);
+  --p5-link: #ff4545;
   --hp-green: #00ddb2;
   --mp-pink: #ff66ed;
   --p5-blue: #40c1fb;
   --primary-dark: #131313;
   --primary-alt: #111111;
 
-  /* Keep --p5-chat-skew and --p5-chat-skew-inv exact opposites so message boxes stay 0deg upright */
-  --p5-chat-skew: -14deg;
-  --p5-chat-skew-inv: 14deg;
+  /* Bounded diagonal travel from bottom to top of the chat viewport (never clips tall messages) */
+  --p5-chat-drift: clamp(56px, 8vw, 120px);
   --p5-sidebar-tilt: -4.5deg;
   --p5-members-tilt: 3deg;
   --p5-guilds-tilt: -85deg;
@@ -120,7 +120,7 @@
   --scrollbar-auto-thumb: var(--theme);
   --scrollbar-auto-track: #222222;
   --header-primary: #ffffff !important;
-  --text-link: var(--theme);
+  --text-link: var(--p5-link);
   --text-muted: #d8d8d8;
   --focus-primary: #ffffff;
 }
@@ -242,20 +242,31 @@ body,
   overflow: visible !important;
 }
 
-.guilds_pog62O .guildSeparator_3WHVfy {
+.guilds_pog62O .guildSeparator_3WHVfy,
+.guilds_pog62O [class*="guildSeparator_"] {
   background-color: #ffffff;
   height: 2px;
   width: 40px;
   margin: 6px auto;
+  transform: none !important;
 }
 
-/* Rotate every server icon, folder icon, Home logo, add/discover button, badge & divider
-   +90deg CW once at the list-item wrapper level (net +5deg upright inside the -85deg bar).
-   No nested rotations below this so icons/folders never double-rotate to 180deg. */
-.guilds_pog62O .listItem_rwEpIL > *:not([class*="pill_"]),
-.guilds_pog62O [class*="listItem_"] > *:not([class*="pill_"]) {
+/* Rotate every direct child of listItem_ (+90deg CW -> net +5deg upright in the -85deg bar),
+   regardless of whether Discord wraps it in a div, span, a, or button.
+   :where() keeps specificity low so the pill/divider overrides below always win. */
+.guilds_pog62O .listItem_rwEpIL > *:where(:not([class*="guildSeparator_"]):not(:has([class*="guildSeparator_"]))),
+.guilds_pog62O [class*="listItem_"] > *:where(:not([class*="guildSeparator_"]):not(:has([class*="guildSeparator_"]))) {
   transform: rotate(90deg) !important;
   transform-origin: center center !important;
+}
+
+/* Keep dividers and rail pills strictly unrotated (higher specificity beats the rule above) */
+.guilds_pog62O [class*="listItem_"] > [class*="guildSeparator_"],
+.guilds_pog62O [class*="listItem_"] > *:has([class*="guildSeparator_"]),
+.guilds_pog62O [class*="listItem_"] > [class*="pill_"],
+.guilds_pog62O [class*="listItem_"] > [class*="pillContainer"],
+.guilds_pog62O [class*="listItem_"] > *:has([class*="item_"]):not(:has(svg, img, [class*="childWrapper_"], [class*="acronym_"], [class*="circleIconButton_"])) {
+  transform: none !important;
 }
 
 /* Tuck NEW unread indicators inside the rounded ends so they stop clipping the white border */
@@ -275,9 +286,39 @@ body,
   box-shadow: 0 0 0 2px #ffffff, -2px -1px 0 2px #ffffff;
 }
 
+/* Dark circular server icons (clipped inside foreignObject so upper/lower badges never clip) */
+.guilds_pog62O foreignObject > *:not([class*="folder"]):not(:has([class*="folder"], [class*="circleIconButton_"])),
+.guilds_pog62O foreignObject [class*="childWrapper_"]:not([class*="folder"]),
+.guilds_pog62O [class*="listItem_"] [class*="childWrapper_"]:not([class*="folder"]),
+.guilds_pog62O foreignObject [class*="acronym_"],
+.guilds_pog62O [class*="listItem_"] [class*="acronym_"],
+.guilds_pog62O foreignObject img[class*="icon_"],
+.guilds_pog62O [class*="listItem_"] img[class*="icon_"],
+.guilds_pog62O [class*="wrapperSimple_"] {
+  background-color: #111111 !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  object-fit: cover !important;
+  box-sizing: border-box !important;
+  transition: border-radius 0.15s ease !important;
+}
+
+/* Soft squircle on hover / selected like the 2021 reference (change 30% to 50% to stay pure circles) */
+.guilds_pog62O [class*="listItem_"]:has([class*="selected_"]) foreignObject > *:not([class*="folder"]):not(:has([class*="folder"], [class*="circleIconButton_"])),
+.guilds_pog62O [class*="listItem_"]:has([class*="selected_"]) foreignObject > *:not([class*="folder"]):not(:has([class*="folder"])) img[class*="icon_"],
+.guilds_pog62O [class*="listItem_"]:has([class*="selected_"]) foreignObject [class*="childWrapper_"]:not([class*="folder"]),
+.guilds_pog62O foreignObject > *:not([class*="folder"]):not(:has([class*="folder"], [class*="circleIconButton_"])):hover,
+.guilds_pog62O foreignObject > *:not([class*="folder"]):not(:has([class*="folder"])):hover img[class*="icon_"],
+.guilds_pog62O foreignObject > *:hover [class*="childWrapper_"]:not([class*="folder"]),
+.guilds_pog62O [class*="wrapperSimple_"]:hover {
+  border-radius: 30% !important;
+}
+
 /* Persona 5 Home Button */
 .guilds_pog62O [class*="tutorialContainer_"] [class*="childWrapper_"] {
   background: #000000 var(--p5-logo) no-repeat center / 75% !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
   color: #ffffff;
 }
 
@@ -285,18 +326,38 @@ body,
   display: none;
 }
 
-/* Badges, Folders & Add Server Buttons */
+/* Badges: clear the square wrapper, style only the round pill */
 .guilds_pog62O [class*="lowerBadge_"],
+.guilds_pog62O [class*="upperBadge_"] {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
 .guilds_pog62O [class*="numberBadge_"] {
   background-color: #000000 !important;
   color: #ffffff !important;
-  box-shadow: 0 0 0 1px #ffffff;
+  border: 1.5px solid #ffffff !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
 }
 
+/* Folders: dark rounded squares like the 2021 reference, with circular dark mini icons inside */
 .guilds_pog62O [class*="folderIconWrapper_"],
 .guilds_pog62O [class*="expandedFolderIconWrapper_"],
-.guilds_pog62O [class*="folderPreviewWrapper_"] {
-  background: rgba(10, 10, 10, 0.8) !important;
+.guilds_pog62O [class*="folderPreviewWrapper_"],
+.guilds_pog62O foreignObject > *:has([class*="folderIconWrapper_"], [class*="folderPreviewWrapper_"], [class*="expandedFolderIconWrapper_"]) {
+  background: rgba(10, 10, 10, 0.88) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+
+.guilds_pog62O [class*="folderIconWrapper_"] img,
+.guilds_pog62O [class*="folderPreviewWrapper_"] img,
+.guilds_pog62O [class*="folderPreviewGuildIcon_"] {
+  background-color: #111111 !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
 }
 
 .guilds_pog62O [class*="expandedFolderBackground_"] {
@@ -304,15 +365,29 @@ body,
   border-radius: 16px !important;
 }
 
-.guilds_pog62O .circleIconButton_g8YUxD {
-  background-color: #ffffff;
-  color: var(--hp-green);
+/* Add Server / Discover buttons: clean circles instead of unmasked white squares */
+.guilds_pog62O foreignObject > *:has([class*="circleIconButton_"]) {
+  background: transparent !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+
+.guilds_pog62O .circleIconButton_g8YUxD,
+.guilds_pog62O [class*="circleIconButton_"] {
+  background-color: #ffffff !important;
+  color: var(--hp-green) !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  transition: border-radius 0.15s ease, background-color 0.15s ease !important;
 }
 
 .guilds_pog62O .circleIconButton_g8YUxD:hover,
-.guilds_pog62O .circleIconButton_g8YUxD.selected_g8YUxD {
-  background-color: var(--mp-pink);
-  color: #ffffff;
+.guilds_pog62O .circleIconButton_g8YUxD.selected_g8YUxD,
+.guilds_pog62O [class*="circleIconButton_"]:hover,
+.guilds_pog62O [class*="circleIconButton_"][class*="selected_"] {
+  background-color: var(--mp-pink) !important;
+  color: #ffffff !important;
+  border-radius: 30% !important;
 }
 
 /* Tilted Channel / DM Sidebar */
@@ -429,7 +504,6 @@ body,
   background: transparent !important;
 }
 
-/* Crisp black backing for stacked quest/activity cards above the user row */
 .panels_pog62O > div:not(:last-child) {
   background-color: #0e0e0e !important;
   border-bottom: 2px solid #ffffff;
@@ -443,7 +517,6 @@ body,
   text-shadow: 1px 1px 0 #000000;
 }
 
-/* Voice Connected Dialog Box */
 .panels_pog62O [class*="connection_"] {
   background-color: #000000;
   background-image: var(--p5-dialog-bg);
@@ -457,7 +530,6 @@ body,
   transform: rotate(2deg);
 }
 
-/* Mute / Deafen / Settings Buttons */
 .panels_pog62O button[aria-label] {
   color: #ffffff;
   border: 2px solid #ffffff;
@@ -477,7 +549,6 @@ body,
   color: var(--theme);
 }
 
-/* Activity Panel Comic Bubble */
 .panels_pog62O [class*="activityPanel_"] [class*="body_"] {
   position: relative;
   background: var(--theme);
@@ -520,7 +591,6 @@ body,
   background: transparent !important;
 }
 
-/* Header Toolbar Icons */
 .container_ybUK7Z [class*="toolbar_"] [class*="iconWrapper_"] {
   background: #000000;
   border-radius: 2px;
@@ -673,7 +743,7 @@ body,
   font-weight: 700 !important;
 }
 
-/* --- 7. Chat Area: Diagonal Spine with 100% Upright Message Boxes --- */
+/* --- 7. Chat Area: Bounded Diagonal Translation (Zero Skew Clipping!) --- */
 .chat_z_gUBg {
   background: var(--primary-dark);
 }
@@ -688,14 +758,13 @@ body,
   background: transparent !important;
 }
 
-/* Extra bottom clearance so the typing indicator never sits on top of the latest message */
+/* Keep the scroller itself completely upright so clipping never cuts at a slant */
 .messagesWrapper_8AE1Qq > [class*="scroller_"] {
-  width: calc(100% - clamp(90px, 13vw, 155px)) !important;
-  margin: 0 auto !important;
-  padding: 12px 48px 44px 10px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 12px 24px 44px 16px !important;
   box-sizing: border-box !important;
-  transform-origin: center center !important;
-  transform: skewX(var(--p5-chat-skew)) !important;
+  transform: none !important;
   overflow-x: hidden !important;
 }
 
@@ -704,28 +773,65 @@ body,
   width: 0 !important;
 }
 
-/* Counter-skew each message box around top-left: left edges stay glued to the diagonal spine,
-   while text, embeds, avatars, and hover buttons sit 0deg upright */
+/* Bound message widths so even at max diagonal offset they stay well inside the scroller */
 .messagesWrapper_8AE1Qq > [class*="scroller_"] li[id^="chat-messages-"] > div,
 .messagesWrapper_8AE1Qq > [class*="scroller_"] [role="separator"],
 .messagesWrapper_8AE1Qq > [class*="scroller_"] .divider_SY_P2T,
-.messagesWrapper_8AE1Qq > [class*="scroller_"] .container_w6h4R2,
-.messagesWrapper_8AE1Qq > [class*="scroller_"] [class*="emptyChannelIcon_"] {
-  transform-origin: top left !important;
-  transform: skewX(var(--p5-chat-skew-inv)) !important;
-}
-
-.messagesWrapper_8AE1Qq > [class*="scroller_"] li[id^="chat-messages-"] > div {
-  width: 100% !important;
-  max-width: 640px !important;
+.messagesWrapper_8AE1Qq > [class*="scroller_"] .container_w6h4R2 {
+  width: auto !important;
+  max-width: min(calc(100% - var(--p5-chat-drift) - 16px), 740px) !important;
+  min-width: 0 !important;
   margin-left: 0 !important;
   box-sizing: border-box !important;
+  transform: none;
+}
+
+@keyframes p5-chat-diagonal {
+  from {
+    transform: translateX(0px);
+  }
+  to {
+    transform: translateX(var(--p5-chat-drift));
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .messagesWrapper_8AE1Qq > [class*="scroller_"] li[id^="chat-messages-"] > div,
+  .messagesWrapper_8AE1Qq > [class*="scroller_"] [role="separator"],
+  .messagesWrapper_8AE1Qq > [class*="scroller_"] .divider_SY_P2T,
+  .messagesWrapper_8AE1Qq > [class*="scroller_"] .container_w6h4R2 {
+    animation: p5-chat-diagonal linear both !important;
+    animation-timeline: view(block) !important;
+    animation-range: cover 0% cover 100% !important;
+  }
+}
+
+/* Ensure large screenshots, videos & embeds scale cleanly inside bounded message boxes */
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="markup_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="messageAttachment_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="imageWrapper_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="visualMediaItemContainer_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="oneByOneGrid_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="imageContent_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embed_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embedWrapper_"] {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="imageWrapper_"] img,
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="imageWrapper_"] video {
+  max-width: 100% !important;
+  height: auto;
+  object-fit: contain;
 }
 
 [class*="emptyChannelIcon_"] {
   border-radius: 2px !important;
   background-color: #000000 !important;
   border: 2px solid #ffffff !important;
+  transform: rotate(-4deg);
 }
 
 /* Message Avatars (crisp white 2px square frames; skips tiny reply preview avatars) */
@@ -759,18 +865,49 @@ body,
   text-shadow: 1px 1px 0 #000000;
 }
 
+/* Hyperlinks: bright readable red with clean translucent hover (no opaque white box) */
 .messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="markup_"] a,
-.messagesWrapper_8AE1Qq .wrapper_d4fa29,
-.messagesWrapper_8AE1Qq .roleMention_ku1OHH {
-  color: var(--theme);
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="markup_"] a:visited {
+  color: var(--p5-link) !important;
+  background: transparent !important;
   font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 69, 69, 0.45);
+  text-underline-offset: 2px;
 }
 
 .messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="markup_"] a:hover,
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="markup_"] a:focus-visible {
+  background: rgba(204, 0, 1, 0.22) !important;
+  color: #ffffff !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--p5-link) !important;
+  border-radius: 2px;
+}
+
+/* Never put link backgrounds or underlines on image/video/SVG anchor wrappers */
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] a:has(img),
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] a:has(video),
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] a:has(svg),
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="originalLink_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="imageWrapper_"] a {
+  background: transparent !important;
+  text-decoration: none !important;
+}
+
+/* Mentions: translucent P5 red pill instead of flashing solid white */
+.messagesWrapper_8AE1Qq .wrapper_d4fa29,
+.messagesWrapper_8AE1Qq .roleMention_ku1OHH {
+  background: rgba(204, 0, 1, 0.25) !important;
+  color: #ff6b6b !important;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
 .messagesWrapper_8AE1Qq .wrapper_d4fa29:hover,
 .messagesWrapper_8AE1Qq .roleMention_ku1OHH:hover {
-  background: #ffffff;
-  color: #000000;
+  background: rgba(204, 0, 1, 0.48) !important;
+  color: #ffffff !important;
 }
 
 .messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="username_"] {
@@ -805,7 +942,6 @@ body,
 .divider_SY_P2T,
 .messagesWrapper_8AE1Qq [role="separator"] {
   border-color: #333333;
-  max-width: 640px;
 }
 
 .divider_SY_P2T .content_4TfzT5,
@@ -826,13 +962,30 @@ body,
   transform: skewX(-6deg);
 }
 
-/* New Messages & Jump to Present Bars */
+/* New Messages Bar */
 .newMessagesBar_j9Vvzj {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 30px !important;
   border-radius: 2px;
-  background: #101010 var(--p5-notif-gif) no-repeat 10px center / 20px;
+  background: #101010 !important;
   border: 2px solid #ffffff;
   box-shadow: 3px 3px 0 #000000;
-  padding-left: 36px;
+  padding: 3px 12px 3px 8px !important;
+  box-sizing: border-box;
+  gap: 6px;
+}
+
+.newMessagesBar_j9Vvzj::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  background: var(--p5-notif-gif) no-repeat center / contain;
+}
+
+.newMessagesBar_j9Vvzj button:first-child {
+  padding-left: 0 !important;
 }
 
 .jumpToPresentBar_j9Vvzj {
@@ -856,7 +1009,6 @@ body,
   display: none;
 }
 
-/* Solid Persona 5 pill for typing / slowmode indicator so it never blurs over messages */
 .base_U9Tvvz,
 .form_z_gUBg [class*="typing_"] {
   top: -22px !important;
@@ -896,7 +1048,6 @@ body,
   transform: skewX(-4deg);
 }
 
-/* Override icon tokens locally so +, Gift, GIF, Sticker, Emoji, App & Send pop on white */
 .scrollableContainer_2x8-Qn {
   --interactive-normal: #111111;
   --interactive-hover: var(--theme);
@@ -951,7 +1102,6 @@ body,
   border-radius: 2px !important;
 }
 
-/* Slash Command / Mention Autocomplete */
 .autocomplete_CAMiwx {
   transform: skewX(-2deg);
   background-color: var(--background-secondary) !important;
@@ -1015,7 +1165,6 @@ body,
   text-shadow: 1px 1px 0 #000000;
 }
 
-/* Black cutout strip behind every member name */
 .members_86es0b .nameAndDecorators_J1Adu_,
 .members_86es0b [class*="nameAndDecorators_"] {
   font-family: "Earwig Factory", "Arsenal", "Kosugi", "Yu Gothic", sans-serif !important;
