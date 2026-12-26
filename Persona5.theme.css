@@ -522,7 +522,11 @@ body,
   background: transparent !important;
 }
 
-.panels_pog62O > div:not(:last-child) {
+/* Style only gameplay & voice wrappers — never blanket div:not(:last-child),
+   so Discord's taller/wider Quest wrapper stays transparent above .panels_pog62O */
+.panels_pog62O > [class*="activityPanel_"]:not(:last-child),
+.panels_pog62O > div:has(> [class*="activityPanel_"]):not(:last-child),
+.panels_pog62O > div:has([class*="connection_"]):not(:last-child) {
   background-color: #0e0e0e !important;
   border-bottom: 2px solid #ffffff;
 }
