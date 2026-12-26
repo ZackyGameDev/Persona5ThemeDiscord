@@ -2,7 +2,7 @@
  * @name Persona5
  * @author Zacky#9543 (color base by saysora; Visual Refresh update)
  * @description A stylish theme capturing the aesthetics of Persona 5, updated for modern Discord & Vencord.
- * @version 1.5.0
+ * @version 1.6.0
  * @source https://github.com/ZackyGameDev/Persona5ThemeDiscord
  */
 
@@ -15,7 +15,7 @@
   font-family: "Earwig Factory";
   font-style: normal;
   font-display: swap;
-  src: url("https://zackygamedev.github.io/Persona5ThemeDiscord/earwig_factory_rg.woff2") format("woff2");
+  src: url("https://zackygamedev.github.io/BetterDiscordThemes/earwig_factory_rg.woff2") format("woff2");
 }
 
 @font-face {
@@ -51,7 +51,7 @@
   --primary-alt: #111111;
 
   /* Bounded diagonal travel from bottom to top of the chat viewport (never clips tall messages) */
-  --p5-chat-drift: clamp(56px, 8vw, 120px);
+  --p5-chat-drift: clamp(32px, 4.5vw, 80px);
   --p5-sidebar-tilt: -4.5deg;
   --p5-members-tilt: 3deg;
   --p5-guilds-tilt: -85deg;
@@ -390,10 +390,14 @@ body,
   border-radius: 30% !important;
 }
 
-/* Tilted Channel / DM Sidebar */
+/* Tilted Channel / DM Sidebar
+   Uses Discord's real --custom-app-panels-height on the outer box once, then zeros it
+   for descendants so games & Discord Orbs quests never double-shrink the list. */
 .sidebarList_pog62O {
   flex: 1 1 auto;
-  margin: 112px 10px calc(var(--custom-app-panels-height, 114px) + 26px) 10px !important;
+  min-height: 0 !important;
+  margin: 112px 10px calc(var(--custom-app-panels-height, 64px) + 14px) 10px !important;
+  padding-bottom: 0 !important;
   background-color: var(--primary-alt) !important;
   border: 2px solid #000000;
   border-radius: 2px;
@@ -403,6 +407,17 @@ body,
   overflow: hidden;
 }
 
+.sidebarList_pog62O > * {
+  --custom-app-panels-height: 0px !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.sidebarList_pog62O [class*="privateChannels_"] {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
 .sidebarList_pog62O header {
   background-color: var(--theme) !important;
   border-bottom: 2px solid #ffffff;
@@ -410,9 +425,12 @@ body,
 }
 
 .scroller_Bce46W,
+.sidebarList_pog62O [class*="scroller_"],
 #channels {
   background: transparent !important;
   text-shadow: 0 0 12px #000000;
+  padding-bottom: 10px !important;
+  margin-bottom: 0 !important;
 }
 
 .name_yOdhm_ {
@@ -756,16 +774,22 @@ body,
 .messagesWrapper_8AE1Qq {
   overflow: hidden !important;
   background: transparent !important;
+  margin-bottom: 0 !important;
 }
 
-/* Keep the scroller itself completely upright so clipping never cuts at a slant */
+/* Keep the scroller itself completely upright and tighten bottom spacing */
 .messagesWrapper_8AE1Qq > [class*="scroller_"] {
   width: 100% !important;
   margin: 0 !important;
-  padding: 12px 24px 44px 16px !important;
+  padding: 12px 12px 4px 12px !important;
   box-sizing: border-box !important;
   transform: none !important;
   overflow-x: hidden !important;
+}
+
+.messagesWrapper_8AE1Qq [class*="scrollerSpacer_"] {
+  height: 4px !important;
+  min-height: 4px !important;
 }
 
 .messagesWrapper_8AE1Qq > [class*="scroller_"]::-webkit-scrollbar {
@@ -773,17 +797,22 @@ body,
   width: 0 !important;
 }
 
-/* Bound message widths so even at max diagonal offset they stay well inside the scroller */
+/* Bound message widths only by drift + small margin (no artificial 740px cap)
+   and trim Discord's oversized 48px right padding so text & replies breathe. */
 .messagesWrapper_8AE1Qq > [class*="scroller_"] li[id^="chat-messages-"] > div,
 .messagesWrapper_8AE1Qq > [class*="scroller_"] [role="separator"],
 .messagesWrapper_8AE1Qq > [class*="scroller_"] .divider_SY_P2T,
 .messagesWrapper_8AE1Qq > [class*="scroller_"] .container_w6h4R2 {
   width: auto !important;
-  max-width: min(calc(100% - var(--p5-chat-drift) - 16px), 740px) !important;
+  max-width: calc(100% - var(--p5-chat-drift) - 8px) !important;
   min-width: 0 !important;
   margin-left: 0 !important;
   box-sizing: border-box !important;
   transform: none;
+}
+
+.messagesWrapper_8AE1Qq > [class*="scroller_"] li[id^="chat-messages-"] > div {
+  padding-right: 16px !important;
 }
 
 @keyframes p5-chat-diagonal {
@@ -806,13 +835,10 @@ body,
   }
 }
 
-/* Ensure large screenshots, videos & embeds scale cleanly inside bounded message boxes */
+/* Shrink single media attachments & GIF-only embeds tightly to their actual media bounds
+   (zero empty pillarboxes, while leaving 2x2+ grids and rich link embeds untouched). */
 .messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="markup_"],
 .messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="messageAttachment_"],
-.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="imageWrapper_"],
-.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="visualMediaItemContainer_"],
-.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="oneByOneGrid_"],
-.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="imageContent_"],
 .messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embed_"],
 .messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embedWrapper_"] {
   max-width: 100% !important;
@@ -820,11 +846,57 @@ body,
   box-sizing: border-box !important;
 }
 
-.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="imageWrapper_"] img,
-.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="imageWrapper_"] video {
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="oneByOneGrid_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="oneByOneGrid_"] > [class*="mosaicItem_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="oneByOneGrid_"] [class*="visualMediaItemContainer_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="oneByOneGrid_"] [class*="imageContent_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="oneByOneGrid_"] [class*="imageWrapper_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="oneByOneGrid_"] [class*="clickableWrapper_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="oneByOneGrid_"] [class*="loadingOverlay_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embedMedia_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embedImage_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embedVideo_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embed_"] [class*="imageWrapper_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embed_"] [class*="clickableWrapper_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embed_"] [class*="loadingOverlay_"],
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] a[class*="originalLink_"]:has(img, video) {
+  width: fit-content !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
   max-width: 100% !important;
-  height: auto;
-  object-fit: contain;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embed_"]:has([class*="embedMedia_"], [class*="embedVideo_"], [class*="imageWrapper_"], video):not(:has([class*="embedTitle_"], [class*="embedDescription_"], [class*="embedFields_"], [class*="embedAuthor_"], [class*="embedProvider_"], [class*="embedFooter_"])),
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embedWrapper_"]:has([class*="embedMedia_"], [class*="embedVideo_"], [class*="imageWrapper_"], video):not(:has([class*="embedTitle_"], [class*="embedDescription_"], [class*="embedFields_"], [class*="embedAuthor_"], [class*="embedProvider_"], [class*="embedFooter_"])) {
+  width: fit-content !important;
+  max-width: 100% !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="oneByOneGrid_"] img,
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="oneByOneGrid_"] video,
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embedMedia_"] img,
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embedMedia_"] video,
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embedImage_"] img,
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embedImage_"] video,
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embedVideo_"] img,
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embedVideo_"] video,
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embed_"]:not(:has([class*="embedTitle_"], [class*="embedDescription_"], [class*="embedFields_"], [class*="embedAuthor_"])) [class*="imageWrapper_"] img,
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="embed_"]:not(:has([class*="embedTitle_"], [class*="embedDescription_"], [class*="embedFields_"], [class*="embedAuthor_"])) [class*="imageWrapper_"] video {
+  display: block !important;
+  position: relative !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 350px !important;
 }
 
 [class*="emptyChannelIcon_"] {
@@ -847,7 +919,8 @@ body,
   transform: rotate(-2deg) !important;
 }
 
-/* Message Typography, Timestamps & Reply Previews */
+/* Message Typography, Timestamps & Reply Previews
+   Keep overflow: visible on repliedMessage_ so Discord's L-shaped connector spine never clips. */
 .messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="markup_"] {
   font-family: "Varela Round", "Arsenal", "Kosugi", sans-serif;
   font-size: 0.9em;
@@ -860,9 +933,43 @@ body,
   text-shadow: 1px 1px 0 #000000;
 }
 
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="repliedMessage_"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="repliedMessage_"] > *:not(img):not(svg):not([class*="replyAvatar_"]):not([class*="replyBadge_"]) {
+  min-width: 0 !important;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="repliedMessage_"] [class*="username_"] {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 45% !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+
 .messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="repliedTextPreview_"] {
   color: #dadada !important;
   text-shadow: 1px 1px 0 #000000;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+
+.messagesWrapper_8AE1Qq li[id^="chat-messages-"] [class*="repliedTextPreview_"] [class*="repliedTextContent_"] {
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
 }
 
 /* Hyperlinks: bright readable red with clean translucent hover (no opaque white box) */
@@ -988,11 +1095,15 @@ body,
   padding-left: 0 !important;
 }
 
-.jumpToPresentBar_j9Vvzj {
-  border-radius: 2px 2px 0 0;
+/* Full 4-sided border and slight bottom lift so overflow: hidden never clips it */
+.jumpToPresentBar_j9Vvzj,
+.messagesWrapper_8AE1Qq [class*="jumpToPresentBar_"] {
+  bottom: 4px !important;
+  border-radius: 2px !important;
   background: var(--theme);
-  border: 2px solid #ffffff;
-  border-bottom: none;
+  border: 2px solid #ffffff !important;
+  box-sizing: border-box !important;
+  box-shadow: 2px 2px 0 #000000;
 }
 
 /* --- 8. Message Input Box, Typing Indicator Pill & Autocomplete --- */
@@ -1000,7 +1111,7 @@ body,
   background: transparent !important;
   border-top: none;
   box-shadow: none;
-  margin: 22px clamp(14px, 3vw, 28px) 10px !important;
+  margin: 20px clamp(14px, 3vw, 28px) 10px !important;
   padding: 0;
 }
 
@@ -1011,9 +1122,9 @@ body,
 
 .base_U9Tvvz,
 .form_z_gUBg [class*="typing_"] {
-  top: -22px !important;
-  height: 20px !important;
-  line-height: 20px !important;
+  top: -21px !important;
+  height: 19px !important;
+  line-height: 19px !important;
   display: inline-flex !important;
   align-items: center !important;
   width: fit-content !important;
